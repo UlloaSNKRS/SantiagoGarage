@@ -38,10 +38,10 @@ const SABADO: Franja = { desde: HORARIO.sabado.abre, hasta: HORARIO.sabado.cierr
 const cadaDia = (numeros: number[], franja: Franja) => Object.fromEntries(numeros.map((d) => [d, franja]));
 
 /**
- * Orden de prioridad que pidio el taller: particular > presupuesto >
- * aseguradora. El particular puede tomar cualquier hora, de lunes a sabado;
- * el presupuesto, las tardes de la semana y el sabado (que cierra a mediodia);
- * la aseguradora, solo las mañanas de los dias mas tranquilos (lunes y martes).
+ * El particular y la aseguradora pueden tomar cualquier hora, de lunes a
+ * sabado (la aseguradora iba solo lunes y martes en la mañana; el taller le
+ * saco la restriccion el 5 de noviembre de 2026). El presupuesto, las tardes
+ * de la semana y el sabado (que cierra a mediodia).
  */
 export const TIPOS: ReglaTipo[] = [
   {
@@ -57,8 +57,8 @@ export const TIPOS: ReglaTipo[] = [
     nombre: "Siniestro con aseguradora",
     bajada: "Tu compañía de seguros cubre la reparación",
     duracion: DURACION,
-    franjas: cadaDia([1, 2], { desde: HORARIO.semana.abre, hasta: "12:30" }),
-    cupoDiario: 2,
+    franjas: { ...cadaDia([1, 2, 3, 4, 5], SEMANA), 6: SABADO },
+    cupoDiario: null,
   },
   {
     id: "presupuesto",
