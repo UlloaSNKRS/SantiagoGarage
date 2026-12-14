@@ -109,7 +109,7 @@ export default function Inicio() {
         <div className="relative min-h-[300px] sm:min-h-[440px] lg:min-h-0 overflow-hidden" style={{ background: "#D9D2C3" }}>
           <motion.img
             src={FOTO_INICIO}
-            alt="Auto deportivo blanco en el taller"
+            alt="Autos en reparación dentro del taller Santiago Garage"
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: FOTO_INICIO_ENCUADRE }}
             initial={{ scale: 1.08 }}

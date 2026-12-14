@@ -63,6 +63,6 @@ export const INSTAGRAM_URL = "https://www.instagram.com/santiagogarage.cl/";
 export const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Santiago+Garage+SPA+Desabolladura+Pintura+Automotriz+Ureta+Cox+1038+San+Miguel";
 
-/** Foto del inicio (el Camaro blanco). El auto esta a la derecha de la foto. */
-export const FOTO_INICIO = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800&q=80";
-export const FOTO_INICIO_ENCUADRE = "70% center";
+/** Foto del inicio: el interior del taller, con autos en reparacion. */
+export const FOTO_INICIO = "/taller-inicio.jpg";
+export const FOTO_INICIO_ENCUADRE = "45% center";
