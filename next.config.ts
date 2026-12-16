@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
   // Oculta el header X-Powered-By: Next.js (menos información para atacantes)
   poweredByHeader: false,
   images: {
+    // AVIF primero (mas liviano); WebP para navegadores que no lo soportan
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "plus.unsplash.com" },

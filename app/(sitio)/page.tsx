@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import AgendarHora from "@/components/AgendarHora";
 import { TEXTO_AGENDA } from "@/lib/agenda";
@@ -38,6 +39,9 @@ const razones = [
   { n: "05", t: "Gestión con aseguradoras", d: "Coordinamos presupuestos y peritajes directamente con su compañía de seguros, acompañándolo durante todo el proceso." },
   { n: "06", t: "Facilidades de pago", d: "Aceptamos débito, crédito, transferencia y efectivo, con la opción de pagar en cuotas con tarjeta de crédito.", destacado: true },
 ];
+
+/** Ancho de la foto del inicio: media pantalla desde lg, pantalla completa antes */
+const TAMANOS_FOTO_INICIO = "(min-width: 1024px) 50vw, 100vw";
 
 const heroStagger = {
   hidden: {},
@@ -116,7 +120,6 @@ export default function Inicio() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 sm:gap-2.5 group whitespace-nowrap sm:whitespace-normal"
-                aria-label="4,7 de 5 en Google Maps (abre Google Maps)"
               >
                 <span className="flex items-center gap-0.5 [&>svg]:w-[11px] [&>svg]:h-[11px] sm:[&>svg]:w-[14px] sm:[&>svg]:h-[14px]">
                   {Estrella}{Estrella}{Estrella}{Estrella}{Estrella}
@@ -125,6 +128,7 @@ export default function Inicio() {
                   <span className="font-display font-bold text-[15px] sm:text-[20px] mr-1 text-[#16181D] sm:text-white lg:text-[#16181D]">4,7</span>
                   <span className="sm:hidden">en Google</span>
                   <span className="hidden sm:inline">en Google Maps</span>
+                  <span className="sr-only"> (de 5 estrellas; abre Google Maps)</span>
                 </span>
               </a>
               {/* Separador solo cuando van en fila (mismos cortes que los botones) */}
@@ -139,15 +143,25 @@ export default function Inicio() {
 
         {/* Foto */}
         <div className="hidden sm:block absolute inset-0 top-[76px] lg:relative lg:inset-auto lg:top-auto overflow-hidden" style={{ background: "#16181D" }}>
-          <motion.img
-            src={FOTO_INICIO}
-            alt="Autos en reparación dentro del taller Santiago Garage"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ objectPosition: FOTO_INICIO_ENCUADRE }}
+          {/* next/image entrega la foto en AVIF/WebP y del tamaño justo. Mismo
+              `sizes` que la foto del celular, asi el navegador baja un solo archivo. */}
+          <motion.div
+            className="absolute inset-0"
             initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}
             transition={{ duration: 6, ease: "easeOut" }}
-          />
+          >
+            <Image
+              src={FOTO_INICIO}
+              alt="Autos en reparación dentro del taller Santiago Garage"
+              fill
+              sizes={TAMANOS_FOTO_INICIO}
+              fetchPriority="high"
+              loading="eager"
+              className="object-cover"
+              style={{ objectPosition: FOTO_INICIO_ENCUADRE }}
+            />
+          </motion.div>
           {/* Oscurecido para que el texto blanco se lea (solo tablet; en celular la foto va aparte, abajo) */}
           <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(180deg, rgba(14,15,18,0.72) 0%, rgba(14,15,18,0.62) 45%, rgba(14,15,18,0.82) 100%)" }} aria-hidden="true" />
         </div>
@@ -155,11 +169,16 @@ export default function Inicio() {
 
       {/* Celular: la foto del taller completa, debajo del hero (sin texto encima) */}
       <div className="sm:hidden" style={{ background: "#16181D" }}>
-        <img
-          src={FOTO_INICIO}
-          alt="Autos en reparación dentro del taller Santiago Garage"
-          className="block w-full aspect-[4/3] object-cover"
-        />
+        <div className="relative w-full aspect-[4/3]">
+          <Image
+            src={FOTO_INICIO}
+            alt="Autos en reparación dentro del taller Santiago Garage"
+            fill
+            sizes={TAMANOS_FOTO_INICIO}
+            preload
+            className="object-cover"
+          />
+        </div>
       </div>
 
       {/* Celular: garantias debajo del hero, sobre fondo blanco */}

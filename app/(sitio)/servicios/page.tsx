@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Reveal from "@/components/anim/Reveal";
 import Tilt from "@/components/anim/Tilt";
 import { SERVICIOS } from "@/lib/servicios";
@@ -53,13 +54,14 @@ export default function Servicios() {
                 >
                   {/* IMAGE */}
                   <div className={`relative overflow-hidden h-56 sm:h-72 md:h-auto ${imgLeft ? "md:order-1" : "md:order-2"}`}>
-                    <motion.img
-                      src={s.img}
-                      alt={s.name}
-                      className="w-full h-full object-cover"
+                    <motion.div
+                      className="absolute inset-0"
                       whileHover={{ scale: 1.07 }}
                       transition={{ duration: 0.7, ease: [0.21, 0.65, 0.36, 1] }}
-                    />
+                    >
+                      {/* Las fotos de Unsplash ya vienen chicas y en formato moderno desde su servidor (auto=format) */}
+                      <Image src={s.img} alt={s.name} fill sizes="(min-width: 768px) 440px, 100vw" unoptimized={s.img.startsWith("http")} className="object-cover" />
+                    </motion.div>
                   </div>
 
                   {/* CONTENT */}

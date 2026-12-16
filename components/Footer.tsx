@@ -105,10 +105,10 @@ export default function Footer() {
       {/* BOTTOM */}
       <div className="px-5 sm:px-10 py-5" style={{ borderTop: "1px solid #F0EEE9" }}>
         <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
-          <span className="text-[13px]" style={{ color: "#9CA3AF" }}>
+          <span className="text-[13px]" style={{ color: "#6B7280" }}>
             © 2026 Santiago Garage SPA · Todos los derechos reservados
           </span>
-          <span className="flex items-center gap-3 text-[13px]" style={{ color: "#9CA3AF" }}>
+          <span className="flex items-center gap-3 text-[13px]" style={{ color: "#6B7280" }}>
             Desabolladura & Pintura Automotriz
           </span>
         </div>

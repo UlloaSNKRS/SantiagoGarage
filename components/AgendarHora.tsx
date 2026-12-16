@@ -142,7 +142,7 @@ function Paso({
         <div className="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-2 min-h-10 sm:min-h-12">
           <h2
             className="font-display text-[17px] sm:text-[18px] shrink-0 sm:w-[190px]"
-            style={{ color: estado === "pendiente" ? "#C0A3A6" : estado === "activo" ? ROJO : TINTA, fontWeight: estado === "activo" ? 700 : 600 }}
+            style={{ color: estado === "pendiente" ? "#8F6A6E" : estado === "activo" ? ROJO : TINTA, fontWeight: estado === "activo" ? 700 : 600 }}
           >
             {titulo}
           </h2>

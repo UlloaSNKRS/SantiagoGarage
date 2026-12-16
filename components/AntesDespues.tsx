@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import Reveal from "@/components/anim/Reveal";
 import { TRABAJOS, type Trabajo } from "@/lib/antesDespues";
 
@@ -18,7 +19,8 @@ function Foto({ src, alt, etiqueta, onTocar }: { src: string; alt: string; etiqu
       className="relative h-full overflow-hidden cursor-zoom-in sm:cursor-auto"
       onClick={() => esCelular() && onTocar()}
     >
-      <img src={src} alt={alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+      {/* Cada foto ocupa media tarjeta: ~50% de la pantalla en celular, ~300 px desde md */}
+      <Image src={src} alt={alt} fill sizes="(min-width: 768px) 320px, 50vw" className="object-cover" />
       <span
         className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 font-display text-[11px] sm:text-[12px] font-semibold uppercase tracking-[1.5px] px-3 py-1 rounded-full"
         style={etiqueta === "Antes" ? { background: "rgba(22,24,29,0.78)", color: "#fff" } : { background: "#D0021B", color: "#fff" }}
