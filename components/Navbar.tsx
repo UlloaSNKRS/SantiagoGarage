@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { TELEFONO_VISIBLE, TEL_URL } from "@/lib/site";
 
-// "Cotizar" va despues de Contacto y lleva al formulario de cotizacion, al final de Contacto
+// "Resultados" lleva a los antes y despues del inicio. "Cotizar" va despues de
+// Contacto y lleva al formulario de cotizacion, al final de Contacto.
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/servicios", label: "Servicios" },
+  { href: "/#trabajos-realizados", label: "Resultados" },
   { href: "/contacto", label: "Contacto" },
   { href: "/contacto#cotizar", label: "Cotizar" },
 ];
@@ -31,6 +33,8 @@ export default function Navbar() {
    * recalcula, para que la marca no salte de vuelta a "Contacto".
    */
   const [enCotizar, setEnCotizar] = useState(false);
+  /** En el inicio, "Resultados" se marca mientras esa seccion cruza la mitad de la pantalla. */
+  const [enResultados, setEnResultados] = useState(false);
   const bloqueo = useRef<{ activo: boolean; reloj?: ReturnType<typeof setTimeout> }>({ activo: false });
   /** Congela la marca 1,2 s, lo que dura el scroll suave hasta el formulario. */
   function bloquear() {
@@ -40,19 +44,30 @@ export default function Navbar() {
     b.reloj = setTimeout(() => (b.activo = false), 1200);
   }
   useEffect(() => {
-    // Fuera de /contacto la marca no se usa (estaActivo mira la ruta primero)
-    if (pathname !== "/contacto") return;
+    // Solo /contacto e inicio tienen marca por seccion (estaActivo mira la ruta primero)
+    if (pathname !== "/contacto" && pathname !== "/") return;
     function revisar() {
       if (bloqueo.current.activo) return;
+      const mitad = window.innerHeight / 2;
+      if (pathname === "/") {
+        const sec = document.getElementById("trabajos-realizados");
+        if (!sec) return;
+        const r = sec.getBoundingClientRect();
+        setEnResultados(r.top <= mitad && r.bottom > mitad);
+        return;
+      }
       const form = document.getElementById("cotizar");
       if (!form) return;
       const alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setEnCotizar(alFinal || form.getBoundingClientRect().top <= window.innerHeight / 2);
+      setEnCotizar(alFinal || form.getBoundingClientRect().top <= mitad);
     }
     // Estado inicial en el primer cuadro (no dentro del efecto mismo)
     const inicial = requestAnimationFrame(() => {
-      if (location.hash === "#cotizar") {
+      if (pathname === "/contacto" && location.hash === "#cotizar") {
         setEnCotizar(true);
+        bloquear();
+      } else if (pathname === "/" && location.hash === "#trabajos-realizados") {
+        setEnResultados(true);
         bloquear();
       } else {
         revisar();
@@ -78,6 +93,10 @@ export default function Navbar() {
       if (href === "/contacto#cotizar") return enCotizar;
       if (href === "/contacto") return !enCotizar;
     }
+    if (pathname === "/") {
+      if (href === "/#trabajos-realizados") return enResultados;
+      if (href === "/") return !enResultados;
+    }
     return pathname === href;
   }
 
@@ -90,6 +109,10 @@ export default function Navbar() {
     const [ruta, ancla] = href.split("#");
     if (ruta === "/contacto") {
       setEnCotizar(ancla === "cotizar");
+      bloquear();
+    }
+    if (ruta === "/" && pathname === "/") {
+      setEnResultados(ancla === "trabajos-realizados");
       bloquear();
     }
     if (!ancla || ruta !== pathname) return; // otra pagina: Next navega y baja solo
@@ -108,35 +131,35 @@ export default function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 h-[76px]"
       aria-label="Navegación principal"
     >
-      <div className="flex items-center justify-between h-full max-w-[1280px] mx-auto">
+      {/* Escritorio: logo | links al centro | telefono y agendar (columnas laterales iguales) */}
+      <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-full max-w-[1280px] mx-auto">
         {/* Logo */}
-        <Link href="/" className="flex items-center shrink-0 touch-manipulation" onClick={() => setOpen(false)} aria-label="Santiago Garage, inicio">
+        <Link href="/" className="flex items-center shrink-0 justify-self-start touch-manipulation" onClick={() => setOpen(false)} aria-label="Santiago Garage, inicio">
           <Image src="/logo-nav.png" alt="Santiago Garage" width={172} height={52} className="object-contain h-[46px] w-auto" priority />
         </Link>
 
-        {/* Escritorio: links + telefono + WhatsApp */}
-        <div className="hidden lg:flex items-center gap-8">
-          <ul className="flex items-center gap-7 list-none">
-            {links.map((l) => {
-              const activo = estaActivo(l.href);
-              return (
-                <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    onClick={(e) => irAlAncla(e, l.href)}
-                    className="font-display text-[14px] font-medium transition-colors duration-200 pb-1"
-                    style={{ color: activo ? "#16181D" : "#6B7280", borderBottom: activo ? "2px solid #D0021B" : "2px solid transparent" }}
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        {/* Escritorio: links centrados */}
+        <ul className="hidden lg:flex items-center gap-7 list-none">
+          {links.map((l) => {
+            const activo = estaActivo(l.href);
+            return (
+              <li key={l.label}>
+                <Link
+                  href={l.href}
+                  onClick={(e) => irAlAncla(e, l.href)}
+                  className="font-display text-[14px] font-medium transition-colors duration-200 pb-1"
+                  style={{ color: activo ? "#16181D" : "#6B7280", borderBottom: activo ? "2px solid #D0021B" : "2px solid transparent" }}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
-          <span className="h-6 w-px" style={{ background: "#D5D2CC" }} aria-hidden="true" />
-
-          <a href={TEL_URL} className="flex items-center gap-2 font-display font-semibold text-[14px] text-[#16181D] hover:text-[#D0021B] transition-colors">
+        {/* Escritorio: telefono (desde xl, para que el centro no se corra) y agendar */}
+        <div className="hidden lg:flex items-center justify-self-end gap-6">
+          <a href={TEL_URL} className="hidden xl:flex items-center gap-2 font-display font-semibold text-[14px] text-[#16181D] hover:text-[#D0021B] transition-colors">
             <IconoTelefono />
             {TELEFONO_VISIBLE}
           </a>
@@ -167,7 +190,7 @@ export default function Navbar() {
       {/* Menu desplegable */}
       <div
         className="lg:hidden absolute left-0 right-0 top-[76px] overflow-hidden transition-all duration-300"
-        style={{ maxHeight: open ? 420 : 0, background: "rgba(250,250,248,0.99)", borderBottom: open ? "1px solid #E8E6E1" : "none" }}
+        style={{ maxHeight: open ? 480 : 0, background: "rgba(250,250,248,0.99)", borderBottom: open ? "1px solid #E8E6E1" : "none" }}
       >
         <ul className="flex flex-col list-none px-6 py-4 gap-1">
           {links.map((l) => (
