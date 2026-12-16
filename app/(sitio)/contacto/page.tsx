@@ -1,7 +1,7 @@
 "use client";
 import Reveal from "@/components/anim/Reveal";
 import FormularioContacto from "@/components/FormularioContacto";
-import { WA_URL, WA_COTIZAR, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE } from "@/lib/site";
+import { WA_URL, WA_COTIZAR, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, GOOGLE_MAPS_URL } from "@/lib/site";
 
 export default function Contacto() {
   return (
@@ -31,7 +31,7 @@ export default function Contacto() {
           <div className="p-7 sm:p-10 rounded-2xl flex flex-col justify-between" style={{ background: "#fff", border: "1px solid #E8E6E1" }}>
             <div className="flex flex-col gap-7">
               {[
-                { l: "Dirección", v: "Ureta Cox 1038, San Miguel, Santiago", href: "https://maps.google.com/?q=Ureta+Cox+1038+San+Miguel+Santiago" },
+                { l: "Dirección", v: "Ureta Cox 1038, San Miguel, Santiago", href: GOOGLE_MAPS_URL },
                 { l: "WhatsApp", v: TELEFONO_VISIBLE, href: WA_URL },
                 { l: "Correo electrónico", v: EMAIL_CONTACTO, href: `mailto:${EMAIL_CONTACTO}` },
                 { l: "Horario", v: HORARIO_VISIBLE, href: null },
@@ -93,7 +93,7 @@ export default function Contacto() {
             />
             {/* Overlay clickeable que abre Google Maps */}
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Santiago+Garage+SPA+Desabolladura+Pintura+Automotriz+Ureta+Cox+1038+San+Miguel"
+              href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="absolute inset-0"

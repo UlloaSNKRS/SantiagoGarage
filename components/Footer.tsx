@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { WA_URL, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, INSTAGRAM_URL } from "@/lib/site";
+import { WA_URL, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, INSTAGRAM_URL, GOOGLE_MAPS_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -74,7 +74,7 @@ export default function Footer() {
             <p className="font-display font-semibold text-[15px] mb-5">Contacto</p>
             <ul className="flex flex-col gap-4">
               <li>
-                <a href="https://maps.google.com/?q=Ureta+Cox+1038+San+Miguel" target="_blank" rel="noopener noreferrer"
+                <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer"
                   className="text-[14px] transition-colors hover:text-black" style={{ color: "#6B7280" }}>
                   Ureta Cox 1038, San Miguel
                 </a>
