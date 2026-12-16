@@ -31,12 +31,12 @@ const garantias = [
 ];
 
 const razones = [
-  { n: "01", t: "Horno de pintura profesional", d: "Contamos con horno de secado propio — algo que muy pocos talleres en Chile tienen. Acabado de fábrica real: pintura curada a temperatura controlada, más dura, más brillante y más duradera.", destacado: true },
-  { n: "02", t: "Materiales de primer nivel", d: "Pinturas PPG y Glasurit, los mismos estándares que usan las fábricas europeas. Nada de marcas genéricas." },
-  { n: "03", t: "Tecnología de fábrica", d: "Cabina presurizada, scanner ADAS y laboratorio computarizado de igualación de color." },
-  { n: "04", t: "20 años de oficio", d: "Cientos de vehículos restaurados en Santiago, desde autos de diario hasta piezas de colección." },
-  { n: "05", t: "Gestión con aseguradoras", d: "Coordinamos presupuestos y peritajes directamente con tu seguro. Tú no te preocupas de nada." },
-  { n: "06", t: "Todos los medios de pago", d: "Débito, crédito, transferencia y efectivo. Paga como te acomode, incluso en cuotas con tu tarjeta.", destacado: true },
+  { n: "01", t: "Horno de pintura profesional", d: "Contamos con horno de secado propio. La pintura se cura a temperatura controlada, logrando un acabado de fábrica más resistente, brillante y duradero.", destacado: true },
+  { n: "02", t: "Materiales de primer nivel", d: "Trabajamos con pinturas PPG y Glasurit, bajo los mismos estándares de calidad que utilizan los fabricantes europeos." },
+  { n: "03", t: "Tecnología de fábrica", d: "Cabina presurizada, escáner ADAS y laboratorio computarizado de igualación de color para un resultado preciso." },
+  { n: "04", t: "20 años de oficio", d: "Más de dos décadas de experiencia en la reparación de vehículos, desde modelos de uso diario hasta piezas de colección." },
+  { n: "05", t: "Gestión con aseguradoras", d: "Coordinamos presupuestos y peritajes directamente con su compañía de seguros, acompañándolo durante todo el proceso." },
+  { n: "06", t: "Todos los medios de pago", d: "Aceptamos débito, crédito, transferencia y efectivo, con la opción de pagar en cuotas con tarjeta de crédito.", destacado: true },
 ];
 
 const heroStagger = {

@@ -1,13 +1,15 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BotonWhatsApp from "@/components/BotonWhatsApp";
 
-// Marco del sitio publico: navbar y footer en todas las paginas.
+// Marco del sitio publico: navbar, footer y boton de WhatsApp en todas las paginas.
 export default function SitioLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <BotonWhatsApp />
     </div>
   );
 }
