@@ -172,9 +172,6 @@ export default function Inicio() {
         ))}
       </ul>
 
-      {/* TRABAJOS REALIZADOS: antes y despues (id="trabajos-realizados") */}
-      <AntesDespues />
-
       {/* SERVICIOS: los mismos de la página de servicios, sin fotos */}
       <section className="px-5 sm:px-10 pt-10 pb-16 sm:py-20" aria-label="Servicios del taller">
         <div className="max-w-[1200px] mx-auto">
@@ -259,6 +256,9 @@ export default function Inicio() {
           </div>
         </div>
       </section>
+
+      {/* TRABAJOS REALIZADOS: antes y despues (id="trabajos-realizados"), despues de "Por qué elegirnos" */}
+      <AntesDespues />
 
       {/* RESEÑAS DE GOOGLE: solo aparece si hay datos reales de Google */}
       <ResenasGoogle />
