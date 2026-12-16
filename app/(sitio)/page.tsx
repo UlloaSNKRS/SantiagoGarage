@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import AgendarHora from "@/components/AgendarHora";
 import { TEXTO_AGENDA } from "@/lib/agenda";
 import Reveal from "@/components/anim/Reveal";
+import AntesDespues from "@/components/AntesDespues";
 import Tilt from "@/components/anim/Tilt";
 import CountUp from "@/components/anim/CountUp";
 import { GOOGLE_MAPS_URL, FOTO_INICIO, FOTO_INICIO_ENCUADRE } from "@/lib/site";
@@ -19,7 +20,7 @@ const Icono = {
 /** Los mismos numeros que tenia el sitio, ahora en la barra oscura */
 const stats = [
   { n: "20+", l: "Años de experiencia", icono: Icono.barras },
-  { n: "1.000+", l: "Clientes felices", icono: Icono.personas },
+  { n: "1.000+", l: "Vehículos reparados", icono: Icono.personas },
   { n: "4,7★", l: "De 5 en Google Maps", icono: Icono.mapa, href: GOOGLE_MAPS_URL },
   { n: "7+", l: "Servicios especializados", icono: Icono.llave },
 ];
@@ -67,35 +68,36 @@ export default function Inicio() {
             <motion.p variants={heroItem} className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-5" style={{ color: "#D0021B" }}>
               La excelencia en Santiago
             </motion.p>
-            {/* "Orgullo de conducir" mide 8,52 veces el tamaño de letra: los clamps
-                salen del ancho de la columna / 8,6, para que no parta en 3 lineas. */}
+            {/* Tres lineas fijas; la mas larga ("Especialistas en") mide ~6,8 veces el
+                tamaño de letra, y los clamps (ancho de columna / 8,6) le dejan margen. */}
             <motion.h1
               variants={heroTitulo}
               className="font-titular uppercase mb-6 text-[length:clamp(32px,calc(11.4vw_-_4px),64px)] lg:text-[length:clamp(44px,calc(5.8vw_-_11.5px),68px)]"
               style={{ fontWeight: 800, lineHeight: 0.98, color: "#16181D" }}
             >
-              Restauramos el<br />orgullo de conducir
+              Especialistas en<br />desabolladura<br />y pintura
             </motion.h1>
             <motion.p variants={heroItem} className="text-[16px] sm:text-[17px] mb-8" style={{ color: "#4B5058", lineHeight: 1.65 }}>
-              Pasión por la perfección, compromiso con la calidad. Más de 20 años de desabolladura y pintura profesional con tecnología europea.
+              Más de 20 años de experiencia en reparación de carrocería, pintura al horno y recuperación de vehículos siniestrados.
             </motion.p>
-            <motion.div variants={heroItem} className="flex flex-col sm:flex-row gap-3">
+            {/* Entre 1024 y 1279 px la columna no da para los dos botones lado a lado */}
+            <motion.div variants={heroItem} className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Link
-                  href="/servicios"
+                  href="/contacto#cotizar"
                   className="flex items-center justify-center font-display font-semibold text-[15px] px-7 py-4 rounded-lg"
-                  style={{ background: "#D0021B", color: "#fff" }}
+                  style={{ background: "#D0021B", color: "#fff", border: "2px solid #D0021B" }}
                 >
-                  Ver servicios
+                  Cotizar mi reparación
                 </Link>
               </motion.div>
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Link
-                  href="/contacto#cotizar"
+                  href="#trabajos-realizados"
                   className="flex items-center justify-center font-display font-semibold text-[15px] px-7 py-4 rounded-lg transition-colors hover:bg-[#16181D] hover:text-white"
                   style={{ border: "2px solid #16181D", color: "#16181D" }}
                 >
-                  Cotizar ahora
+                  Ver trabajos realizados
                 </Link>
               </motion.div>
             </motion.div>
@@ -141,6 +143,9 @@ export default function Inicio() {
           })}
         </div>
       </section>
+
+      {/* TRABAJOS REALIZADOS: antes y despues (id="trabajos-realizados") */}
+      <AntesDespues />
 
       {/* SERVICIOS: los mismos de la página de servicios, sin fotos */}
       <section className="px-5 sm:px-10 py-16 sm:py-20" aria-label="Servicios del taller">
