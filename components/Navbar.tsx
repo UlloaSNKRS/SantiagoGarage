@@ -135,7 +135,7 @@ export default function Navbar() {
       <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-full max-w-[1280px] mx-auto">
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0 justify-self-start touch-manipulation" onClick={() => setOpen(false)} aria-label="Santiago Garage, inicio">
-          <Image src="/logo-nav.png" alt="Santiago Garage" width={172} height={52} className="object-contain h-[46px] w-auto" priority />
+          <Image src="/logo-nav.png" alt="Santiago Garage" width={172} height={52} className="object-contain h-[46px] max-[359px]:h-[38px] w-auto" priority />
         </Link>
 
         {/* Escritorio: links centrados */}
@@ -173,18 +173,31 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Movil y tablet: hamburguesa */}
-        <button
-          type="button"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="lg:hidden flex flex-col items-center justify-center w-10 h-10 gap-[5px]"
-        >
-          <span className="block w-6 h-[2px] transition-transform duration-300" style={{ background: "#16181D", transform: open ? "translateY(7px) rotate(45deg)" : "none" }} />
-          <span className="block w-6 h-[2px] transition-opacity duration-200" style={{ background: "#16181D", opacity: open ? 0 : 1 }} />
-          <span className="block w-6 h-[2px] transition-transform duration-300" style={{ background: "#16181D", transform: open ? "translateY(-7px) rotate(-45deg)" : "none" }} />
-        </button>
+        {/* Movil y tablet: boton Cotizar (siempre visible) y hamburguesa */}
+        <div className="lg:hidden flex items-center gap-3">
+          <Link
+            href="/contacto#cotizar"
+            onClick={(e) => {
+              setOpen(false);
+              irAlAncla(e, "/contacto#cotizar");
+            }}
+            className="font-display font-semibold text-[14px] px-4 py-2.5 rounded-lg"
+            style={{ background: "#D0021B", color: "#fff" }}
+          >
+            Cotizar
+          </Link>
+          <button
+            type="button"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="lg:hidden flex flex-col items-center justify-center w-10 h-10 gap-[5px]"
+          >
+            <span className="block w-6 h-[2px] transition-transform duration-300" style={{ background: "#16181D", transform: open ? "translateY(7px) rotate(45deg)" : "none" }} />
+            <span className="block w-6 h-[2px] transition-opacity duration-200" style={{ background: "#16181D", opacity: open ? 0 : 1 }} />
+            <span className="block w-6 h-[2px] transition-transform duration-300" style={{ background: "#16181D", transform: open ? "translateY(-7px) rotate(-45deg)" : "none" }} />
+          </button>
+        </div>
       </div>
 
       {/* Menu desplegable */}

@@ -24,6 +24,9 @@ const Estrella = (
   </svg>
 );
 
+/** Fondo del inicio solo en celular: un trabajo terminado, con menos elementos que la foto del taller */
+const FOTO_INICIO_CELULAR = "/trabajos/maserati-despues.jpg";
+
 const garantias = [
   "Cotización sin costo",
   "Respondemos en menos de 8 horas",
@@ -62,7 +65,7 @@ export default function Inicio() {
           desde lg vuelven las dos columnas. */}
       <section className="relative grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100vh,900px)]" style={{ paddingTop: 76 }}>
         {/* Texto */}
-        <div className="relative z-10 flex items-center px-5 sm:px-10 lg:px-12 py-8 sm:py-16 lg:py-20 min-h-[calc(100svh-76px)] lg:min-h-0 lg:bg-[#F1EFEA]">
+        <div className="relative z-10 flex items-center px-5 sm:px-10 lg:px-12 py-8 sm:py-16 lg:py-20 min-h-[calc(100svh-200px)] sm:min-h-[calc(100svh-76px)] lg:min-h-0 lg:bg-[#F1EFEA]">
           <motion.div variants={heroStagger} initial="hidden" animate="show" className="max-w-[600px] flex flex-col sm:block">
             <motion.p variants={heroItem} className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-4 lg:mb-5 text-[#FF3347] lg:text-[#D0021B]">
               Taller automotriz · San Miguel
@@ -100,7 +103,8 @@ export default function Inicio() {
               </motion.div>
             </motion.div>
             {/* Garantias: una bajo otra en celular, en fila con wrap desde sm */}
-            <motion.ul variants={heroItem} className="order-1 sm:order-none list-none mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-[14px] sm:text-[16px] leading-snug text-white lg:text-[#16181D]">
+            {/* En celular las garantias van debajo del hero, sobre fondo blanco */}
+            <motion.ul variants={heroItem} className="hidden sm:flex list-none mt-5 sm:mt-6 flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-[14px] sm:text-[16px] leading-snug text-white lg:text-[#16181D]">
               {garantias.map((g) => (
                 <li key={g} className="flex items-start gap-2">
                   {Check}
@@ -109,26 +113,27 @@ export default function Inicio() {
               ))}
             </motion.ul>
             {/* Prueba social: calificacion de Google y vehiculos reparados */}
-            <motion.div variants={heroItem} className="mb-6 sm:mb-0 sm:mt-7 sm:pt-6 sm:border-t flex flex-row flex-wrap items-center lg:flex-col lg:items-start xl:flex-row xl:items-center gap-x-5 sm:gap-x-6 gap-y-2 sm:gap-y-3 border-white/25 lg:border-[#E0DDD6]">
+            <motion.div variants={heroItem} className="mb-6 sm:mb-0 sm:mt-7 sm:pt-6 sm:border-t flex flex-row flex-wrap items-center lg:flex-col lg:items-start xl:flex-row xl:items-center gap-x-3 sm:gap-x-6 gap-y-2 sm:gap-y-3 border-white/25 lg:border-[#E0DDD6]">
               <a
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 group"
+                className="flex items-center gap-1.5 sm:gap-2.5 group whitespace-nowrap sm:whitespace-normal"
                 aria-label="4,7 de 5 en Google Maps (abre Google Maps)"
               >
-                <span className="flex items-center gap-0.5">
+                <span className="flex items-center gap-0.5 [&>svg]:w-[11px] [&>svg]:h-[11px] sm:[&>svg]:w-[14px] sm:[&>svg]:h-[14px]">
                   {Estrella}{Estrella}{Estrella}{Estrella}{Estrella}
                 </span>
-                <span className="text-[14px] sm:text-[15px] group-hover:underline text-white/80 lg:text-[#4B5058]">
-                  <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">4,7</span>
-                  en Google Maps
+                <span className="text-[12px] sm:text-[15px] group-hover:underline text-white/80 lg:text-[#4B5058]">
+                  <span className="font-display font-bold text-[15px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">4,7</span>
+                  <span className="sm:hidden">en Google</span>
+                  <span className="hidden sm:inline">en Google Maps</span>
                 </span>
               </a>
               {/* Separador solo cuando van en fila (mismos cortes que los botones) */}
-              <span className="hidden sm:block lg:hidden xl:block w-px h-6 bg-white/30 lg:bg-[#D5D2CC]" aria-hidden="true" />
-              <p className="text-[14px] sm:text-[15px] text-white/80 lg:text-[#4B5058]">
-                <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">1.000+</span>
+              <span className="block max-[359px]:hidden lg:hidden xl:block w-px h-5 sm:h-6 bg-white/30 lg:bg-[#D5D2CC]" aria-hidden="true" />
+              <p className="text-[12px] sm:text-[15px] whitespace-nowrap sm:whitespace-normal text-white/80 lg:text-[#4B5058]">
+                <span className="font-display font-bold text-[15px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">1.000+</span>
                 vehículos reparados
               </p>
             </motion.div>
@@ -137,25 +142,44 @@ export default function Inicio() {
 
         {/* Foto */}
         <div className="absolute inset-0 top-[76px] lg:relative lg:inset-auto lg:top-auto overflow-hidden" style={{ background: "#16181D" }}>
+          {/* Celular: foto de un trabajo terminado */}
+          <img
+            src={FOTO_INICIO_CELULAR}
+            alt="Maserati GranTurismo reparado en Santiago Garage"
+            className="sm:hidden absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: "center 40%" }}
+          />
           <motion.img
             src={FOTO_INICIO}
             alt="Autos en reparación dentro del taller Santiago Garage"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="hidden sm:block absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: FOTO_INICIO_ENCUADRE }}
             initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}
             transition={{ duration: 6, ease: "easeOut" }}
           />
           {/* Oscurecido para que el texto blanco se lea (solo celular y tablet) */}
-          <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(180deg, rgba(14,15,18,0.72) 0%, rgba(14,15,18,0.62) 45%, rgba(14,15,18,0.82) 100%)" }} aria-hidden="true" />
+          <div className="absolute inset-0 hidden sm:block lg:hidden" style={{ background: "linear-gradient(180deg, rgba(14,15,18,0.72) 0%, rgba(14,15,18,0.62) 45%, rgba(14,15,18,0.82) 100%)" }} aria-hidden="true" />
+          {/* En celular, un poco mas oscuro */}
+          <div className="absolute inset-0 sm:hidden" style={{ background: "linear-gradient(180deg, rgba(10,11,13,0.80) 0%, rgba(10,11,13,0.72) 45%, rgba(10,11,13,0.88) 100%)" }} aria-hidden="true" />
         </div>
       </section>
+
+      {/* Celular: garantias debajo del hero, sobre fondo blanco */}
+      <ul className="sm:hidden list-none px-5 py-6 flex flex-col gap-2.5 text-[15px] leading-snug" style={{ background: "#fff", color: "#16181D", borderBottom: "1px solid #E8E6E1" }}>
+        {garantias.map((g) => (
+          <li key={g} className="flex items-start gap-2">
+            {Check}
+            <span>{g}</span>
+          </li>
+        ))}
+      </ul>
 
       {/* TRABAJOS REALIZADOS: antes y despues (id="trabajos-realizados") */}
       <AntesDespues />
 
       {/* SERVICIOS: los mismos de la página de servicios, sin fotos */}
-      <section className="px-5 sm:px-10 py-16 sm:py-20" aria-label="Servicios del taller">
+      <section className="px-5 sm:px-10 pt-10 pb-16 sm:py-20" aria-label="Servicios del taller">
         <div className="max-w-[1200px] mx-auto">
           <Reveal>
             <div className="mb-12 text-center">
