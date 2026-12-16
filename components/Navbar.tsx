@@ -31,24 +31,33 @@ export default function Navbar() {
    * recalcula, para que la marca no salte de vuelta a "Contacto".
    */
   const [enCotizar, setEnCotizar] = useState(false);
-  const bloqueoHasta = useRef(0);
+  const bloqueo = useRef<{ activo: boolean; reloj?: ReturnType<typeof setTimeout> }>({ activo: false });
+  /** Congela la marca 1,2 s, lo que dura el scroll suave hasta el formulario. */
+  function bloquear() {
+    const b = bloqueo.current;
+    b.activo = true;
+    clearTimeout(b.reloj);
+    b.reloj = setTimeout(() => (b.activo = false), 1200);
+  }
   useEffect(() => {
-    if (pathname !== "/contacto") {
-      setEnCotizar(false);
-      return;
-    }
-    if (location.hash === "#cotizar") {
-      setEnCotizar(true);
-      bloqueoHasta.current = Date.now() + 1200;
-    }
+    // Fuera de /contacto la marca no se usa (estaActivo mira la ruta primero)
+    if (pathname !== "/contacto") return;
     function revisar() {
-      if (Date.now() < bloqueoHasta.current) return;
+      if (bloqueo.current.activo) return;
       const form = document.getElementById("cotizar");
       if (!form) return;
       const alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       setEnCotizar(alFinal || form.getBoundingClientRect().top <= window.innerHeight / 2);
     }
-    if (location.hash !== "#cotizar") revisar();
+    // Estado inicial en el primer cuadro (no dentro del efecto mismo)
+    const inicial = requestAnimationFrame(() => {
+      if (location.hash === "#cotizar") {
+        setEnCotizar(true);
+        bloquear();
+      } else {
+        revisar();
+      }
+    });
     let pendiente = 0;
     function alMover() {
       cancelAnimationFrame(pendiente);
@@ -57,6 +66,7 @@ export default function Navbar() {
     window.addEventListener("scroll", alMover, { passive: true });
     window.addEventListener("resize", alMover);
     return () => {
+      cancelAnimationFrame(inicial);
       cancelAnimationFrame(pendiente);
       window.removeEventListener("scroll", alMover);
       window.removeEventListener("resize", alMover);
@@ -80,7 +90,7 @@ export default function Navbar() {
     const [ruta, ancla] = href.split("#");
     if (ruta === "/contacto") {
       setEnCotizar(ancla === "cotizar");
-      bloqueoHasta.current = Date.now() + 1200;
+      bloquear();
     }
     if (!ancla || ruta !== pathname) return; // otra pagina: Next navega y baja solo
     const destino = document.getElementById(ancla);
