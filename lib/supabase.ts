@@ -4,7 +4,7 @@ import { variable } from "@/lib/variables";
 
 let cliente: SupabaseClient | null | undefined;
 
-/** ¿Esta conectada la base? Sin ella el panel va directo al presupuesto. */
+/** ¿Esta conectada la base? Sin ella la agenda y las solicitudes no se guardan. */
 export function baseConfigurada(): boolean {
   return Boolean(variable("SUPABASE_URL") && variable("SUPABASE_SECRET_KEY"));
 }

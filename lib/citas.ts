@@ -11,7 +11,6 @@ import {
   instanteChile,
   hoyEnChile,
   sumarDias,
-  diaSemana,
   regla,
   esTipo,
   esFecha,
@@ -66,9 +65,6 @@ const COLUMNAS =
 const ESPACIO_FOTOS = "citas";
 
 const ES_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** Lo que muestra el panel. Explicito para no chocar con el tope de 1.000 filas de Supabase. */
-const MAX_AGENDA = 300;
 
 /** Valida y limpia lo que llega del formulario publico. */
 export function validarCita(entrada: unknown): { ok: true; datos: NuevaCita } | { ok: false; error: string } {
@@ -215,17 +211,6 @@ export async function guardarFotos(id: string, fotos: Uint8Array[]): Promise<str
   return rutas;
 }
 
-/** Enlaces para ver las fotos desde el panel. Vencen en una hora. */
-export async function enlacesDeFotos(rutas: string[]): Promise<Map<string, string>> {
-  const db = supabase();
-  const enlaces = new Map<string, string>();
-  if (!db || !rutas.length) return enlaces;
-  const { data, error } = await db.storage.from(ESPACIO_FOTOS).createSignedUrls(rutas, 3600);
-  if (error) console.error("[agenda] no se pudieron firmar las fotos:", error.message);
-  for (const f of data ?? []) if (f.path && f.signedUrl) enlaces.set(f.path, f.signedUrl);
-  return enlaces;
-}
-
 /**
  * Borra las fotos de las citas que ya pasaron hace mas de DIAS_GUARDAR_FOTOS.
  * La cita queda; solo se vacian sus fotos. Asi el espacio gratis (1 GB) no se
@@ -246,40 +231,6 @@ export async function borrarFotosViejas(): Promise<number> {
   }
   await db.from("citas").update({ fotos: [] }).in("id", viejas.map((c) => c.id));
   return viejas.length;
-}
-
-// ——— Panel ———
-
-/** Agenda del panel: desde hoy en adelante, en orden. Incluye las canceladas. */
-export async function listarAgenda(): Promise<Cita[] | null> {
-  const db = supabase();
-  if (!db) return null;
-  const { data, error } = await db
-    .from("citas")
-    .select(COLUMNAS)
-    .gte("fecha", hoyEnChile())
-    .order("inicio", { ascending: true })
-    .limit(MAX_AGENDA);
-  if (error) {
-    console.error("[agenda] no se pudo leer la agenda:", error.message);
-    return null;
-  }
-  return data as unknown as Cita[];
-}
-
-/** Horas confirmadas de hoy y los proximos 6 dias, para el tablero. */
-export async function contarProximas(): Promise<number | null> {
-  const db = supabase();
-  if (!db) return null;
-  const hoy = hoyEnChile();
-  const { count, error } = await db
-    .from("citas")
-    .select("id", { count: "exact", head: true })
-    .eq("estado", "confirmada")
-    .gte("fecha", hoy)
-    .lte("fecha", sumarDias(hoy, 6));
-  if (error) return null;
-  return count ?? 0;
 }
 
 /**
@@ -355,43 +306,5 @@ export async function confirmarAsistencia(id: string): Promise<boolean> {
     .eq("estado", "confirmada")
     .is("asistencia_confirmada", null);
   if (error) console.error("[agenda] no se pudo confirmar la asistencia:", error.message);
-  return !error;
-}
-
-export type Bloqueo = { fecha: string; motivo: string | null };
-
-export async function listarBloqueos(): Promise<Bloqueo[] | null> {
-  const db = supabase();
-  if (!db) return null;
-  const { data, error } = await db
-    .from("agenda_bloqueos")
-    .select("fecha, motivo")
-    .gte("fecha", hoyEnChile())
-    .order("fecha", { ascending: true })
-    .limit(100);
-  if (error) {
-    console.error("[agenda] no se pudieron leer los bloqueos:", error.message);
-    return null;
-  }
-  return data as Bloqueo[];
-}
-
-/** Cierra un dia completo. Las horas ya tomadas ese dia NO se cancelan solas. */
-export async function bloquearDia(fecha: string, motivo: string): Promise<boolean> {
-  const db = supabase();
-  if (!db || !esFecha(fecha) || fecha < hoyEnChile()) return false;
-  if (diaSemana(fecha) === 0) return false; // el domingo ya esta cerrado
-  const { error } = await db
-    .from("agenda_bloqueos")
-    .upsert({ fecha, motivo: limpiarTexto(motivo, 80) || null }, { onConflict: "fecha" });
-  if (error) console.error("[agenda] no se pudo bloquear:", error.message);
-  return !error;
-}
-
-export async function desbloquearDia(fecha: string): Promise<boolean> {
-  const db = supabase();
-  if (!db || !esFecha(fecha)) return false;
-  const { error } = await db.from("agenda_bloqueos").delete().eq("fecha", fecha);
-  if (error) console.error("[agenda] no se pudo desbloquear:", error.message);
   return !error;
 }

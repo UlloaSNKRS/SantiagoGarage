@@ -76,7 +76,7 @@ export const DIAS_ADELANTE = 30;
 /**
  * Feriados de Chile de lunes a sabado (el domingo no se agenda igual). Revisar
  * cada diciembre. Para cerrar un dia puntual (vacaciones, un imprevisto) no
- * hace falta tocar esto: se cierra desde el panel, en Agenda.
+ * hace falta tocar esto: se agrega la fecha en la tabla agenda_bloqueos de Supabase.
  */
 export const FERIADOS = new Set([
   "2026-10-31", // Iglesias Evangélicas (sábado)

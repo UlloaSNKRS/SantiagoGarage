@@ -54,7 +54,7 @@ export default function FormularioContacto() {
       `Hola, quiero cotizar un servicio.\n\nNombre: ${nombre}\nTeléfono: ${telefono}\nEmail: ${email || "—"}\nAuto: ${auto || "—"}\nMensaje: ${mensaje}`
     );
 
-    // 1) Guardar la solicitud para el panel, sin esperar respuesta. Hoy no hay
+    // 1) Guardar la solicitud en la base, sin esperar respuesta. Hoy no hay
     //    base conectada y falla: da igual, la entrega real es WhatsApp. El dia
     //    que se conecte Supabase, esto empieza a guardar solo.
     fetch("/api/solicitudes", {
