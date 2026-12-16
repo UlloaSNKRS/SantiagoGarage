@@ -17,7 +17,7 @@ export default function Contacto() {
               Contacto
             </h1>
             <p className="text-[17px] font-light max-w-[500px]" style={{ color: "#6B7280", lineHeight: 1.7 }}>
-              Cotización sin costo. Respondemos en menos de 24 horas. Trabajamos con todas las aseguradoras del mercado.
+              Cotización sin costo. Respondemos en menos de 8 horas. Trabajamos con todas las aseguradoras del mercado.
             </p>
           </Reveal>
         </div>

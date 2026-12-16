@@ -25,7 +25,7 @@ const Estrella = (
 
 const garantias = [
   "Cotización sin costo",
-  "Respondemos en menos de 24 horas",
+  "Respondemos en menos de 8 horas",
   "Trabajamos con todas las aseguradoras del mercado",
 ];
 
