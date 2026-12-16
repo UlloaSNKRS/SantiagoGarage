@@ -10,8 +10,9 @@ const csp = [
   // Estilos inline (Tailwind/styles) + Google Fonts CSS
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  // Imágenes propias, Unsplash, data URIs y vistas previas (blob:) de las fotos de la agenda
-  "img-src 'self' data: blob: https://images.unsplash.com https://plus.unsplash.com",
+  // Imágenes propias, Unsplash, data URIs, vistas previas (blob:) de las fotos de la agenda
+  // y fotos de perfil de las reseñas de Google (lh3.googleusercontent.com)
+  "img-src 'self' data: blob: https://images.unsplash.com https://plus.unsplash.com https://lh3.googleusercontent.com",
   // Mapa embebido de Google
   "frame-src https://www.google.com",
   "connect-src 'self'" + (isDev ? " ws: wss:" : ""),

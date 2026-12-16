@@ -5,6 +5,7 @@ import AgendarHora from "@/components/AgendarHora";
 import { TEXTO_AGENDA } from "@/lib/agenda";
 import Reveal from "@/components/anim/Reveal";
 import AntesDespues from "@/components/AntesDespues";
+import ResenasGoogle from "@/components/ResenasGoogle";
 import Tilt from "@/components/anim/Tilt";
 import { GOOGLE_MAPS_URL, FOTO_INICIO, FOTO_INICIO_ENCUADRE } from "@/lib/site";
 import { SERVICIOS } from "@/lib/servicios";
@@ -64,7 +65,7 @@ export default function Inicio() {
         <div className="relative z-10 flex items-center px-5 sm:px-10 lg:px-12 py-8 sm:py-16 lg:py-20 min-h-[calc(100svh-76px)] lg:min-h-0 lg:bg-[#F1EFEA]">
           <motion.div variants={heroStagger} initial="hidden" animate="show" className="max-w-[600px] flex flex-col sm:block">
             <motion.p variants={heroItem} className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-4 lg:mb-5 text-[#FF3347] lg:text-[#D0021B]">
-              La excelencia en Santiago
+              Taller automotriz · San Miguel
             </motion.p>
             {/* Tres lineas fijas; la mas larga ("Especialistas en") mide ~6,8 veces el
                 tamaño de letra, y los clamps (ancho de columna / 8,6) le dejan margen. */}
@@ -185,7 +186,7 @@ export default function Inicio() {
                   <h3 className="font-display font-semibold text-[15px] leading-snug sm:leading-normal sm:text-[20px] sm:mb-2" style={{ letterSpacing: "-0.5px", color: "#16181D" }}>
                     {s.name}
                   </h3>
-                  <p className="hidden sm:block text-[15px] leading-relaxed" style={{ color: "#6B7280" }}>{s.desc}</p>
+                  <p className="hidden sm:block text-[15px] leading-relaxed line-clamp-2" style={{ color: "#6B7280" }}>{s.resumen}</p>
                 </Link>
               </Reveal>
             ))}
@@ -237,6 +238,9 @@ export default function Inicio() {
           </div>
         </div>
       </section>
+
+      {/* RESEÑAS DE GOOGLE: solo aparece si hay datos reales de Google */}
+      <ResenasGoogle />
 
       {/* AGENDA: en el lugar del antiguo "Escríbenos" */}
       <section id="agendar" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-20">
