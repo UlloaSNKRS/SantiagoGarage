@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { TELEFONO_VISIBLE, TEL_URL } from "@/lib/site";
 
-// "Resultados" lleva a los antes y despues del inicio. "Cotizar" va despues de
+// "Resultados" lleva a su propia pagina con todos los trabajos. "Cotizar" va despues de
 // Contacto y lleva al formulario de cotizacion, al final de Contacto.
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/#trabajos-realizados", label: "Resultados" },
+  { href: "/resultados", label: "Resultados" },
   { href: "/contacto", label: "Contacto" },
   { href: "/contacto#cotizar", label: "Cotizar" },
 ];
@@ -33,8 +33,6 @@ export default function Navbar() {
    * recalcula, para que la marca no salte de vuelta a "Contacto".
    */
   const [enCotizar, setEnCotizar] = useState(false);
-  /** En el inicio, "Resultados" se marca mientras esa seccion cruza la mitad de la pantalla. */
-  const [enResultados, setEnResultados] = useState(false);
   const bloqueo = useRef<{ activo: boolean; reloj?: ReturnType<typeof setTimeout> }>({ activo: false });
   /** Congela la marca 1,2 s, lo que dura el scroll suave hasta el formulario. */
   function bloquear() {
@@ -44,18 +42,11 @@ export default function Navbar() {
     b.reloj = setTimeout(() => (b.activo = false), 1200);
   }
   useEffect(() => {
-    // Solo /contacto e inicio tienen marca por seccion (estaActivo mira la ruta primero)
-    if (pathname !== "/contacto" && pathname !== "/") return;
+    // Solo /contacto tiene marca por seccion (estaActivo mira la ruta primero)
+    if (pathname !== "/contacto") return;
     function revisar() {
       if (bloqueo.current.activo) return;
       const mitad = window.innerHeight / 2;
-      if (pathname === "/") {
-        const sec = document.getElementById("trabajos-realizados");
-        if (!sec) return;
-        const r = sec.getBoundingClientRect();
-        setEnResultados(r.top <= mitad && r.bottom > mitad);
-        return;
-      }
       const form = document.getElementById("cotizar");
       if (!form) return;
       const alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
@@ -65,9 +56,6 @@ export default function Navbar() {
     const inicial = requestAnimationFrame(() => {
       if (pathname === "/contacto" && location.hash === "#cotizar") {
         setEnCotizar(true);
-        bloquear();
-      } else if (pathname === "/" && location.hash === "#trabajos-realizados") {
-        setEnResultados(true);
         bloquear();
       } else {
         revisar();
@@ -93,10 +81,6 @@ export default function Navbar() {
       if (href === "/contacto#cotizar") return enCotizar;
       if (href === "/contacto") return !enCotizar;
     }
-    if (pathname === "/") {
-      if (href === "/#trabajos-realizados") return enResultados;
-      if (href === "/") return !enResultados;
-    }
     return pathname === href;
   }
 
@@ -109,10 +93,6 @@ export default function Navbar() {
     const [ruta, ancla] = href.split("#");
     if (ruta === "/contacto") {
       setEnCotizar(ancla === "cotizar");
-      bloquear();
-    }
-    if (ruta === "/" && pathname === "/") {
-      setEnResultados(ancla === "trabajos-realizados");
       bloquear();
     }
     if (!ancla || ruta !== pathname) return; // otra pagina: Next navega y baja solo

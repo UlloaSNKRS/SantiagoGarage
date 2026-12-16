@@ -98,9 +98,14 @@ function Ampliada({ t, lado, onLado, onCerrar }: { t: Trabajo; lado: Lado; onLad
   );
 }
 
-/** Seccion "Resultados": antes y despues de trabajos reales, 4 y luego "Ver más" */
-export default function AntesDespues() {
-  const [todos, setTodos] = useState(false);
+/**
+ * Seccion "Resultados": antes y despues de trabajos reales.
+ * En el inicio muestra 4 y luego "Ver más"; con `completa` (pagina /resultados)
+ * muestra todos de una vez, sin boton.
+ */
+export default function AntesDespues({ completa = false }: { completa?: boolean }) {
+  const [verMas, setTodos] = useState(false);
+  const todos = completa || verMas;
   const [ampliada, setAmpliada] = useState<{ t: Trabajo; lado: Lado } | null>(null);
   // Estable entre renders para que el efecto de Ampliada no se reinicie
   const cerrar = useCallback(() => setAmpliada(null), []);
@@ -108,16 +113,26 @@ export default function AntesDespues() {
   const lista = todos ? TRABAJOS : TRABAJOS.slice(0, VISIBLES);
 
   return (
-    <section id="trabajos-realizados" className="px-5 sm:px-10 pt-16 pb-10 sm:py-24 scroll-mt-20" style={{ background: "#FAFAF8" }}>
+    <section
+      id="trabajos-realizados"
+      className={completa ? "px-5 sm:px-10 pb-16 sm:pb-24" : "px-5 sm:px-10 pt-16 pb-10 sm:py-24 scroll-mt-20"}
+      style={completa ? { background: "#FAFAF8", paddingTop: 132 } : { background: "#FAFAF8" }}
+    >
       <div className="max-w-[1200px] mx-auto">
         <Reveal>
           <div className="mb-10 sm:mb-14">
             <p className="font-display text-[13px] font-medium tracking-[3px] uppercase mb-3" style={{ color: "#D0021B" }}>
               Trabajos realizados
             </p>
-            <h2 className="font-titular uppercase" style={{ fontWeight: 800, fontSize: "clamp(34px,5vw,60px)", lineHeight: 1, color: "#16181D" }}>
-              Resultados
-            </h2>
+            {completa ? (
+              <h1 className="font-titular uppercase" style={{ fontWeight: 800, fontSize: "clamp(34px,5vw,60px)", lineHeight: 1, color: "#16181D" }}>
+                Resultados
+              </h1>
+            ) : (
+              <h2 className="font-titular uppercase" style={{ fontWeight: 800, fontSize: "clamp(34px,5vw,60px)", lineHeight: 1, color: "#16181D" }}>
+                Resultados
+              </h2>
+            )}
           </div>
         </Reveal>
 
@@ -129,7 +144,7 @@ export default function AntesDespues() {
           ))}
         </div>
 
-        {TRABAJOS.length > VISIBLES && (
+        {!completa && TRABAJOS.length > VISIBLES && (
           <div className="flex justify-center sm:justify-end mt-10 sm:mt-12">
             <button
               type="button"
