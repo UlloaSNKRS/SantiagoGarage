@@ -1,116 +1,82 @@
 "use client";
-import { useRef, useState, useCallback } from "react";
+import { useState } from "react";
 import Reveal from "@/components/anim/Reveal";
 import { TRABAJOS, type Trabajo } from "@/lib/antesDespues";
 
-/** Comparador deslizable de una foto antes / despues */
-function Comparador({ t }: { t: Trabajo }) {
-  const [pos, setPos] = useState(50);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+/** Cuantos trabajos se ven antes de tocar "Ver más" */
+const VISIBLES = 4;
 
-  const updateFromClientX = useCallback((clientX: number) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    setPos(Math.min(100, Math.max(0, pct)));
-  }, []);
-
-  const onPointerDown = (e: React.PointerEvent) => {
-    dragging.current = true;
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    updateFromClientX(e.clientX);
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (dragging.current) updateFromClientX(e.clientX);
-  };
-  const onPointerUp = () => { dragging.current = false; };
-
+function Foto({ src, alt, etiqueta }: { src: string; alt: string; etiqueta: string }) {
   return (
-    <div
-      ref={containerRef}
-      className="relative overflow-hidden select-none cursor-ew-resize w-full aspect-[4/3]"
-      style={{ touchAction: "pan-y", background: "#D9D2C3" }}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-    >
-      {/* DESPUÉS — capa base */}
-      <img src={t.despues} alt={`${t.auto}, después`} className="absolute inset-0 w-full h-full object-cover" draggable={false} loading="lazy" />
-      {/* ANTES — capa superior recortada con clip-path (siempre alineada) */}
-      <img
-        src={t.antes}
-        alt={`${t.auto}, antes`}
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-        draggable={false}
-        loading="lazy"
-      />
-
-      <span className="absolute top-3 left-3 font-display font-semibold text-[11px] tracking-[1px] uppercase px-3 py-1.5 rounded-full pointer-events-none" style={{ background: "rgba(22,24,29,0.85)", color: "#fff", opacity: pos > 20 ? 1 : 0, transition: "opacity .3s" }}>
-        Antes
+    <div className="relative h-full overflow-hidden">
+      <img src={src} alt={alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+      <span
+        className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 font-display text-[11px] sm:text-[12px] font-semibold uppercase tracking-[1.5px] px-3 py-1 rounded-full"
+        style={etiqueta === "Antes" ? { background: "rgba(22,24,29,0.78)", color: "#fff" } : { background: "#D0021B", color: "#fff" }}
+      >
+        {etiqueta}
       </span>
-      <span className="absolute top-3 right-3 font-display font-semibold text-[11px] tracking-[1px] uppercase px-3 py-1.5 rounded-full pointer-events-none" style={{ background: "#D0021B", color: "#fff", opacity: pos < 80 ? 1 : 0, transition: "opacity .3s" }}>
-        Después
-      </span>
-
-      {/* Línea + manilla */}
-      <div className="absolute top-0 bottom-0 pointer-events-none" style={{ left: `${pos}%`, transform: "translateX(-50%)" }}>
-        <div className="w-[3px] h-full mx-auto" style={{ background: "#fff", boxShadow: "0 0 12px rgba(0,0,0,0.4)" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center" style={{ background: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.3)" }}>
-          <svg width="18" height="13" viewBox="0 0 24 14" fill="none" stroke="#16181D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M7 1L1 7l6 6M17 1l6 6-6 6" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
-/** Seccion "Antes y después": una tarjeta por auto, con foto y descripcion */
+function Tarjeta({ t }: { t: Trabajo }) {
+  return (
+    <figure className="m-0">
+      <div
+        className="grid grid-cols-2 gap-[3px] overflow-hidden rounded-[44px] sm:rounded-[64px] h-[260px] sm:h-[320px] lg:h-[340px]"
+        style={{ background: "#F1EFEA", border: "2px solid #16181D" }}
+      >
+        <Foto src={t.antes} alt={`${t.auto} antes de la reparación`} etiqueta="Antes" />
+        <Foto src={t.despues} alt={`${t.auto} después de la reparación`} etiqueta="Después" />
+      </div>
+      <figcaption className="px-4 sm:px-6 pt-4">
+        <p className="font-display font-semibold text-[16px] sm:text-[17px]" style={{ color: "#16181D" }}>{t.auto}</p>
+        <p className="text-[14px] sm:text-[15px] mt-1 leading-relaxed" style={{ color: "#4B5058" }}>{t.descripcion}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Seccion "Resultados": antes y despues de trabajos reales, 4 y luego "Ver más" */
 export default function AntesDespues() {
+  const [todos, setTodos] = useState(false);
   if (TRABAJOS.length === 0) return null;
-  // Con uno o dos trabajos, las tarjetas no quedan estiradas a todo el ancho
-  const columnas = TRABAJOS.length === 1 ? "max-w-[640px] mx-auto" : "sm:grid-cols-2 lg:grid-cols-3";
+  const lista = todos ? TRABAJOS : TRABAJOS.slice(0, VISIBLES);
 
   return (
-    <section id="trabajos-realizados" className="px-5 sm:px-10 py-16 sm:py-20 scroll-mt-20" style={{ background: "#F1EFEA" }}>
+    <section id="trabajos-realizados" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-20" style={{ background: "#FAFAF8" }}>
       <div className="max-w-[1200px] mx-auto">
         <Reveal>
-          <div className="text-center mb-12">
-            <p className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-3" style={{ color: "#D0021B" }}>
+          <div className="mb-10 sm:mb-14">
+            <p className="font-display text-[13px] font-medium tracking-[3px] uppercase mb-3" style={{ color: "#D0021B" }}>
               Trabajos realizados
             </p>
-            <h2 className="font-display font-bold uppercase" style={{ fontSize: "clamp(32px,4vw,52px)", lineHeight: 1.1, letterSpacing: "-1.5px" }}>
-              Antes y <span style={{ color: "#D0021B" }}>después</span>
+            <h2 className="font-titular uppercase" style={{ fontWeight: 800, fontSize: "clamp(34px,5vw,60px)", lineHeight: 1, color: "#16181D" }}>
+              Resultados
             </h2>
-            <p className="text-[15px] mt-4" style={{ color: "#6B7280" }}>
-              Desliza sobre cada foto para comparar.
-            </p>
           </div>
         </Reveal>
 
-        <div className={`grid grid-cols-1 gap-5 sm:gap-6 ${columnas}`}>
-          {TRABAJOS.map((t, i) => (
-            <Reveal key={t.antes} delay={(i % 3) * 0.1} y={40}>
-              <article className="h-full rounded-xl sm:rounded-2xl overflow-hidden" style={{ background: "#fff", border: "1px solid #E8E6E1" }}>
-                <Comparador t={t} />
-                <div className="p-5 sm:p-6">
-                  {t.servicio && (
-                    <p className="font-display text-[10px] sm:text-[11px] font-semibold tracking-[1px] uppercase mb-1.5" style={{ color: "#9CA3AF" }}>
-                      {t.servicio}
-                    </p>
-                  )}
-                  <h3 className="font-display font-semibold text-[18px] sm:text-[20px] mb-1.5" style={{ letterSpacing: "-0.5px", color: "#16181D" }}>
-                    {t.auto}
-                  </h3>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed" style={{ color: "#6B7280" }}>{t.descripcion}</p>
-                </div>
-              </article>
-            </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-10 sm:gap-y-14">
+          {lista.map((t) => (
+            <Tarjeta key={t.antes} t={t} />
           ))}
         </div>
+
+        {TRABAJOS.length > VISIBLES && (
+          <div className="flex justify-end mt-10 sm:mt-12">
+            <button
+              type="button"
+              onClick={() => setTodos((v) => !v)}
+              className="font-display font-semibold text-[15px] sm:text-[16px] px-7 py-3.5 rounded-full transition-colors hover:bg-[#16181D] hover:text-white"
+              style={{ border: "2px solid #16181D", color: "#16181D" }}
+              aria-expanded={todos}
+            >
+              {todos ? "Ver menos" : `Ver más (${TRABAJOS.length - VISIBLES})`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
