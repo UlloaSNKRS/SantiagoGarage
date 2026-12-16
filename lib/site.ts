@@ -64,5 +64,5 @@ export const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Santiago+Garage+SPA+Desabolladura+Pintura+Automotriz+Ureta+Cox+1038+San+Miguel";
 
 /** Foto del inicio: el interior del taller, con autos en reparacion. */
-export const FOTO_INICIO = "/taller-portada.jpg";
-export const FOTO_INICIO_ENCUADRE = "55% center";
+export const FOTO_INICIO = "/taller-portada-2.jpg";
+export const FOTO_INICIO_ENCUADRE = "50% center";
