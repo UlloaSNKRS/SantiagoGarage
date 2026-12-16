@@ -57,27 +57,29 @@ export default function Inicio() {
   return (
     <>
       {/* HERO: dos columnas, segun el mockup del cliente */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100vh,900px)]" style={{ paddingTop: 76 }}>
+      {/* En celular y tablet la foto va de fondo (oscurecida) detras del texto;
+          desde lg vuelven las dos columnas. */}
+      <section className="relative grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100vh,900px)]" style={{ paddingTop: 76 }}>
         {/* Texto */}
-        <div className="flex items-center px-5 sm:px-10 lg:px-12 py-14 sm:py-20" style={{ background: "#F1EFEA" }}>
-          <motion.div variants={heroStagger} initial="hidden" animate="show" className="max-w-[600px]">
-            <motion.p variants={heroItem} className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-5" style={{ color: "#D0021B" }}>
+        <div className="relative z-10 flex items-center px-5 sm:px-10 lg:px-12 py-8 sm:py-16 lg:py-20 min-h-[calc(100svh-76px)] lg:min-h-0 lg:bg-[#F1EFEA]">
+          <motion.div variants={heroStagger} initial="hidden" animate="show" className="max-w-[600px] flex flex-col sm:block">
+            <motion.p variants={heroItem} className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-4 lg:mb-5 text-[#FF3347] lg:text-[#D0021B]">
               La excelencia en Santiago
             </motion.p>
             {/* Tres lineas fijas; la mas larga ("Especialistas en") mide ~6,8 veces el
                 tamaño de letra, y los clamps (ancho de columna / 8,6) le dejan margen. */}
             <motion.h1
               variants={heroTitulo}
-              className="font-titular uppercase mb-6 text-[length:clamp(32px,calc(11.4vw_-_4px),64px)] lg:text-[length:clamp(44px,calc(5.8vw_-_11.5px),68px)]"
-              style={{ fontWeight: 800, lineHeight: 0.98, color: "#16181D" }}
+              className="font-titular uppercase mb-4 sm:mb-6 text-white lg:text-[#16181D] text-[length:clamp(32px,calc(11.4vw_-_4px),64px)] lg:text-[length:clamp(44px,calc(5.8vw_-_11.5px),68px)]"
+              style={{ fontWeight: 800, lineHeight: 0.98 }}
             >
               Especialistas en<br />desabolladura<br />y pintura
             </motion.h1>
-            <motion.p variants={heroItem} className="text-[16px] sm:text-[17px] mb-8" style={{ color: "#4B5058", lineHeight: 1.65 }}>
+            <motion.p variants={heroItem} className="text-[15px] sm:text-[17px] mb-6 sm:mb-8 text-white/85 lg:text-[#4B5058]" style={{ lineHeight: 1.6 }}>
               Más de 20 años de experiencia en reparación de carrocería, pintura al horno y recuperación de vehículos siniestrados.
             </motion.p>
             {/* Entre 1024 y 1279 px la columna no da para los dos botones lado a lado */}
-            <motion.div variants={heroItem} className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+            <motion.div variants={heroItem} className="order-1 sm:order-none flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Link
                   href="/contacto#cotizar"
@@ -90,15 +92,14 @@ export default function Inicio() {
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Link
                   href="#trabajos-realizados"
-                  className="flex items-center justify-center font-display font-semibold text-[15px] px-7 py-4 rounded-lg transition-colors hover:bg-[#16181D] hover:text-white"
-                  style={{ border: "2px solid #16181D", color: "#16181D" }}
+                  className="flex items-center justify-center font-display font-semibold text-[15px] px-7 py-4 rounded-lg transition-colors border-2 border-white text-white hover:bg-white hover:text-[#16181D] lg:border-[#16181D] lg:text-[#16181D] lg:hover:bg-[#16181D] lg:hover:text-white"
                 >
                   Ver trabajos realizados
                 </Link>
               </motion.div>
             </motion.div>
             {/* Garantias: una bajo otra en celular, en fila con wrap desde sm */}
-            <motion.ul variants={heroItem} className="list-none mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2.5 text-[15px] sm:text-[16px] leading-snug" style={{ color: "#16181D" }}>
+            <motion.ul variants={heroItem} className="order-1 sm:order-none list-none mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-[14px] sm:text-[16px] leading-snug text-white lg:text-[#16181D]">
               {garantias.map((g) => (
                 <li key={g} className="flex items-start gap-2">
                   {Check}
@@ -107,7 +108,7 @@ export default function Inicio() {
               ))}
             </motion.ul>
             {/* Prueba social: calificacion de Google y vehiculos reparados */}
-            <motion.div variants={heroItem} className="mt-7 pt-6 flex flex-col items-start sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center gap-x-6 gap-y-3" style={{ borderTop: "1px solid #E0DDD6" }}>
+            <motion.div variants={heroItem} className="mb-6 sm:mb-0 sm:mt-7 sm:pt-6 sm:border-t flex flex-row flex-wrap items-center lg:flex-col lg:items-start xl:flex-row xl:items-center gap-x-5 sm:gap-x-6 gap-y-2 sm:gap-y-3 border-white/25 lg:border-[#E0DDD6]">
               <a
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
@@ -118,15 +119,15 @@ export default function Inicio() {
                 <span className="flex items-center gap-0.5">
                   {Estrella}{Estrella}{Estrella}{Estrella}{Estrella}
                 </span>
-                <span className="text-[14px] sm:text-[15px] group-hover:underline" style={{ color: "#4B5058" }}>
-                  <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1" style={{ color: "#16181D" }}>4,7</span>
+                <span className="text-[14px] sm:text-[15px] group-hover:underline text-white/80 lg:text-[#4B5058]">
+                  <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">4,7</span>
                   en Google Maps
                 </span>
               </a>
               {/* Separador solo cuando van en fila (mismos cortes que los botones) */}
-              <span className="hidden sm:block lg:hidden xl:block w-px h-6" style={{ background: "#D5D2CC" }} aria-hidden="true" />
-              <p className="text-[14px] sm:text-[15px]" style={{ color: "#4B5058" }}>
-                <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1" style={{ color: "#16181D" }}>1.000+</span>
+              <span className="hidden sm:block lg:hidden xl:block w-px h-6 bg-white/30 lg:bg-[#D5D2CC]" aria-hidden="true" />
+              <p className="text-[14px] sm:text-[15px] text-white/80 lg:text-[#4B5058]">
+                <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">1.000+</span>
                 vehículos reparados
               </p>
             </motion.div>
@@ -134,7 +135,7 @@ export default function Inicio() {
         </div>
 
         {/* Foto */}
-        <div className="relative min-h-[300px] sm:min-h-[440px] lg:min-h-0 overflow-hidden" style={{ background: "#D9D2C3" }}>
+        <div className="absolute inset-0 top-[76px] lg:relative lg:inset-auto lg:top-auto overflow-hidden" style={{ background: "#16181D" }}>
           <motion.img
             src={FOTO_INICIO}
             alt="Autos en reparación dentro del taller Santiago Garage"
@@ -144,6 +145,8 @@ export default function Inicio() {
             animate={{ scale: 1 }}
             transition={{ duration: 6, ease: "easeOut" }}
           />
+          {/* Oscurecido para que el texto blanco se lea (solo celular y tablet) */}
+          <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(180deg, rgba(14,15,18,0.72) 0%, rgba(14,15,18,0.62) 45%, rgba(14,15,18,0.82) 100%)" }} aria-hidden="true" />
         </div>
       </section>
 
