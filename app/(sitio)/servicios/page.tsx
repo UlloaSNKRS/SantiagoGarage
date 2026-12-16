@@ -69,16 +69,7 @@ export default function Servicios() {
                       <span className="font-display text-[12px] font-medium px-3 py-1 rounded-full" style={{ color: "#1B3B8C", background: "rgba(27,59,140,0.08)" }}>{s.tag}</span>
                     </div>
                     <h3 className="font-display font-semibold text-[24px] sm:text-[28px] mb-4" style={{ letterSpacing: "-1px" }}>{s.name}</h3>
-                    <p className="text-[15px] leading-relaxed mb-8 max-w-[480px]" style={{ color: "#6B7280" }}>{s.desc}</p>
-                    <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="w-fit">
-                      <Link
-                        href="/contacto"
-                        className="font-display font-semibold text-[14px] px-7 py-3.5 rounded-full inline-block"
-                        style={{ background: "#16181D", color: "#fff" }}
-                      >
-                        Cotizar este servicio
-                      </Link>
-                    </motion.div>
+                    <p className="text-[15px] leading-relaxed max-w-[480px]" style={{ color: "#6B7280" }}>{s.desc}</p>
                   </div>
                 </div>
               </Reveal>

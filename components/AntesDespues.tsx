@@ -3,7 +3,6 @@ import { useState } from "react";
 import Reveal from "@/components/anim/Reveal";
 import { TRABAJOS, type Trabajo } from "@/lib/antesDespues";
 
-/** Cuantos trabajos se ven antes de tocar "Ver más" */
 /** Cuantos se ven antes de "Ver más": 2 en celular (1 columna) y 4 desde md */
 const VISIBLES = 4;
 const VISIBLES_CELULAR = 2;
