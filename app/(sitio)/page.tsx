@@ -24,9 +24,6 @@ const Estrella = (
   </svg>
 );
 
-/** Fondo del inicio solo en celular: un trabajo terminado, con menos elementos que la foto del taller */
-const FOTO_INICIO_CELULAR = "/trabajos/maserati-despues.jpg";
-
 const garantias = [
   "Cotización sin costo",
   "Respondemos en menos de 8 horas",
@@ -61,25 +58,25 @@ export default function Inicio() {
   return (
     <>
       {/* HERO: dos columnas, segun el mockup del cliente */}
-      {/* En celular y tablet la foto va de fondo (oscurecida) detras del texto;
-          desde lg vuelven las dos columnas. */}
+      {/* Celular: sin foto, fondo claro. Tablet: la foto va de fondo (oscurecida)
+          detras del texto. Desde lg vuelven las dos columnas. */}
       <section className="relative grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100vh,900px)]" style={{ paddingTop: 76 }}>
         {/* Texto */}
-        <div className="relative z-10 flex items-center px-5 sm:px-10 lg:px-12 py-8 sm:py-16 lg:py-20 min-h-[calc(100svh-200px)] sm:min-h-[calc(100svh-76px)] lg:min-h-0 lg:bg-[#F1EFEA]">
+        <div className="relative z-10 flex items-center px-5 sm:px-10 lg:px-12 py-10 sm:py-16 lg:py-20 sm:min-h-[calc(100svh-76px)] lg:min-h-0 bg-[#F1EFEA] sm:bg-transparent lg:bg-[#F1EFEA]">
           <motion.div variants={heroStagger} initial="hidden" animate="show" className="max-w-[600px] flex flex-col sm:block">
-            <motion.p variants={heroItem} className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-4 lg:mb-5 text-[#FF3347] lg:text-[#D0021B]">
+            <motion.p variants={heroItem} className="font-display text-[12px] sm:text-[13px] font-bold tracking-[2.5px] uppercase mb-4 lg:mb-5 text-[#D0021B] sm:text-[#FF3347] lg:text-[#D0021B]">
               Taller automotriz · San Miguel
             </motion.p>
             {/* Tres lineas fijas; la mas larga ("Especialistas en") mide ~6,8 veces el
                 tamaño de letra, y los clamps (ancho de columna / 8,6) le dejan margen. */}
             <motion.h1
               variants={heroTitulo}
-              className="font-titular uppercase mb-4 sm:mb-6 text-white lg:text-[#16181D] text-[length:clamp(32px,calc(11.4vw_-_4px),64px)] lg:text-[length:clamp(44px,calc(5.8vw_-_11.5px),68px)]"
+              className="font-titular uppercase mb-4 sm:mb-6 text-[#16181D] sm:text-white lg:text-[#16181D] text-[length:clamp(32px,calc(11.4vw_-_4px),64px)] lg:text-[length:clamp(44px,calc(5.8vw_-_11.5px),68px)]"
               style={{ fontWeight: 800, lineHeight: 0.98 }}
             >
               Especialistas en<br />desabolladura<br />y pintura
             </motion.h1>
-            <motion.p variants={heroItem} className="text-[15px] sm:text-[17px] mb-6 sm:mb-8 text-white/85 lg:text-[#4B5058]" style={{ lineHeight: 1.6 }}>
+            <motion.p variants={heroItem} className="text-[15px] sm:text-[17px] mb-6 sm:mb-8 text-[#4B5058] sm:text-white/85 lg:text-[#4B5058]" style={{ lineHeight: 1.6 }}>
               Más de 20 años de experiencia en reparación de carrocería, pintura al horno y recuperación de vehículos siniestrados.
             </motion.p>
             {/* Entre 1024 y 1279 px la columna no da para los dos botones lado a lado */}
@@ -96,7 +93,7 @@ export default function Inicio() {
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Link
                   href="#trabajos-realizados"
-                  className="flex items-center justify-center font-display font-semibold text-[15px] px-7 py-4 rounded-lg transition-colors border-2 border-white text-white hover:bg-white hover:text-[#16181D] lg:border-[#16181D] lg:text-[#16181D] lg:hover:bg-[#16181D] lg:hover:text-white"
+                  className="flex items-center justify-center font-display font-semibold text-[15px] px-7 py-4 rounded-lg transition-colors border-2 border-[#16181D] text-[#16181D] hover:bg-[#16181D] hover:text-white sm:border-white sm:text-white sm:hover:bg-white sm:hover:text-[#16181D] lg:border-[#16181D] lg:text-[#16181D] lg:hover:bg-[#16181D] lg:hover:text-white"
                 >
                   Ver trabajos realizados
                 </Link>
@@ -124,16 +121,16 @@ export default function Inicio() {
                 <span className="flex items-center gap-0.5 [&>svg]:w-[11px] [&>svg]:h-[11px] sm:[&>svg]:w-[14px] sm:[&>svg]:h-[14px]">
                   {Estrella}{Estrella}{Estrella}{Estrella}{Estrella}
                 </span>
-                <span className="text-[12px] sm:text-[15px] group-hover:underline text-white/80 lg:text-[#4B5058]">
-                  <span className="font-display font-bold text-[15px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">4,7</span>
+                <span className="text-[12px] sm:text-[15px] group-hover:underline text-[#4B5058] sm:text-white/80 lg:text-[#4B5058]">
+                  <span className="font-display font-bold text-[15px] sm:text-[20px] mr-1 text-[#16181D] sm:text-white lg:text-[#16181D]">4,7</span>
                   <span className="sm:hidden">en Google</span>
                   <span className="hidden sm:inline">en Google Maps</span>
                 </span>
               </a>
               {/* Separador solo cuando van en fila (mismos cortes que los botones) */}
-              <span className="block max-[359px]:hidden lg:hidden xl:block w-px h-5 sm:h-6 bg-white/30 lg:bg-[#D5D2CC]" aria-hidden="true" />
-              <p className="text-[12px] sm:text-[15px] whitespace-nowrap sm:whitespace-normal text-white/80 lg:text-[#4B5058]">
-                <span className="font-display font-bold text-[15px] sm:text-[20px] mr-1 text-white lg:text-[#16181D]">1.000+</span>
+              <span className="block max-[359px]:hidden lg:hidden xl:block w-px h-5 sm:h-6 bg-[#D5D2CC] sm:bg-white/30 lg:bg-[#D5D2CC]" aria-hidden="true" />
+              <p className="text-[12px] sm:text-[15px] whitespace-nowrap sm:whitespace-normal text-[#4B5058] sm:text-white/80 lg:text-[#4B5058]">
+                <span className="font-display font-bold text-[15px] sm:text-[20px] mr-1 text-[#16181D] sm:text-white lg:text-[#16181D]">1.000+</span>
                 vehículos reparados
               </p>
             </motion.div>
@@ -141,27 +138,18 @@ export default function Inicio() {
         </div>
 
         {/* Foto */}
-        <div className="absolute inset-0 top-[76px] lg:relative lg:inset-auto lg:top-auto overflow-hidden" style={{ background: "#16181D" }}>
-          {/* Celular: foto de un trabajo terminado */}
-          <img
-            src={FOTO_INICIO_CELULAR}
-            alt="Maserati GranTurismo reparado en Santiago Garage"
-            className="sm:hidden absolute inset-0 w-full h-full object-cover"
-            style={{ objectPosition: "center 40%" }}
-          />
+        <div className="hidden sm:block absolute inset-0 top-[76px] lg:relative lg:inset-auto lg:top-auto overflow-hidden" style={{ background: "#16181D" }}>
           <motion.img
             src={FOTO_INICIO}
             alt="Autos en reparación dentro del taller Santiago Garage"
-            className="hidden sm:block absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: FOTO_INICIO_ENCUADRE }}
             initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}
             transition={{ duration: 6, ease: "easeOut" }}
           />
-          {/* Oscurecido para que el texto blanco se lea (solo celular y tablet) */}
-          <div className="absolute inset-0 hidden sm:block lg:hidden" style={{ background: "linear-gradient(180deg, rgba(14,15,18,0.72) 0%, rgba(14,15,18,0.62) 45%, rgba(14,15,18,0.82) 100%)" }} aria-hidden="true" />
-          {/* En celular, un poco mas oscuro */}
-          <div className="absolute inset-0 sm:hidden" style={{ background: "linear-gradient(180deg, rgba(10,11,13,0.80) 0%, rgba(10,11,13,0.72) 45%, rgba(10,11,13,0.88) 100%)" }} aria-hidden="true" />
+          {/* Oscurecido para que el texto blanco se lea (solo tablet; en celular no hay foto) */}
+          <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(180deg, rgba(14,15,18,0.72) 0%, rgba(14,15,18,0.62) 45%, rgba(14,15,18,0.82) 100%)" }} aria-hidden="true" />
         </div>
       </section>
 
