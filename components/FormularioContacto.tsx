@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import Reveal from "@/components/anim/Reveal";
 import { limpiarTexto, esTelefonoValido, esEmailValido } from "@/lib/sanitize";
 import { WA_URL } from "@/lib/site";
+import { enlaceWhatsApp } from "@/lib/enlaceWhatsApp";
 
 // Evita reenvíos en ráfaga desde el mismo navegador
 const COOLDOWN_MS = 20_000;
@@ -66,7 +67,7 @@ export default function FormularioContacto() {
 
     // 2) WhatsApp en este mismo toque, porque si se esperara cualquier otra
     //    cosa el navegador del celular bloquearia la ventana.
-    window.open(`${WA_URL}?text=${texto}`, "_blank", "noopener,noreferrer");
+    window.open(enlaceWhatsApp(`${WA_URL}?text=${texto}`), "_blank", "noopener,noreferrer");
 
     setRecibida(true);
     setForm({ nombre: "", telefono: "", email: "", auto: "", mensaje: "", empresa: "" });
