@@ -6,12 +6,12 @@ import { useRef, useState } from "react";
 import { TELEFONO_VISIBLE, TEL_URL } from "@/lib/site";
 import { abrirEntrada } from "./EntradaSecreta";
 
-// "Cotizar" lleva al formulario de cotizacion, al final de Contacto
+// "Cotizar" va despues de Contacto y lleva al formulario de cotizacion, al final de Contacto
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/contacto#cotizar", label: "Cotizar" },
   { href: "/contacto", label: "Contacto" },
+  { href: "/contacto#cotizar", label: "Cotizar" },
 ];
 
 function IconoTelefono() {

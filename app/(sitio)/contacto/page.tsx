@@ -99,11 +99,6 @@ export default function Contacto() {
               className="absolute inset-0"
               aria-label="Abrir en Google Maps"
             />
-            <div className="absolute top-5 left-5 pointer-events-none rounded-xl px-5 py-4" style={{ background: "#fff", boxShadow: "0 4px 24px rgba(0,0,0,0.12)" }}>
-              <p className="font-display text-[11px] font-medium tracking-[2px] uppercase mb-1" style={{ color: "#D0021B" }}>Ubicación</p>
-              <p className="font-display font-semibold text-[16px]" style={{ letterSpacing: "-0.3px" }}>Ureta Cox 1038</p>
-              <p className="text-[13px]" style={{ color: "#6B7280" }}>San Miguel, Santiago</p>
-            </div>
             <div className="absolute bottom-5 right-5 pointer-events-none flex items-center gap-2 px-5 py-3 rounded-full font-display font-semibold text-[13px]" style={{ background: "#16181D", color: "#fff" }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               Abrir en Maps
