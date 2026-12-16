@@ -4,7 +4,9 @@ import Reveal from "@/components/anim/Reveal";
 import { TRABAJOS, type Trabajo } from "@/lib/antesDespues";
 
 /** Cuantos trabajos se ven antes de tocar "Ver más" */
+/** Cuantos se ven antes de "Ver más": 2 en celular (1 columna) y 4 desde md */
 const VISIBLES = 4;
+const VISIBLES_CELULAR = 2;
 
 function Foto({ src, alt, etiqueta }: { src: string; alt: string; etiqueta: string }) {
   return (
@@ -59,8 +61,10 @@ export default function AntesDespues() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-10 sm:gap-y-14">
-          {lista.map((t) => (
-            <Tarjeta key={t.antes} t={t} />
+          {lista.map((t, i) => (
+            <div key={t.antes} className={!todos && i >= VISIBLES_CELULAR ? "hidden md:block" : undefined}>
+              <Tarjeta t={t} />
+            </div>
           ))}
         </div>
 
@@ -73,7 +77,12 @@ export default function AntesDespues() {
               style={{ border: "2px solid #16181D", color: "#16181D" }}
               aria-expanded={todos}
             >
-              {todos ? "Ver menos" : `Ver más (${TRABAJOS.length - VISIBLES})`}
+              {todos ? "Ver menos" : (
+                <>
+                  <span className="md:hidden">Ver más ({TRABAJOS.length - VISIBLES_CELULAR})</span>
+                  <span className="hidden md:inline">Ver más ({TRABAJOS.length - VISIBLES})</span>
+                </>
+              )}
             </button>
           </div>
         )}

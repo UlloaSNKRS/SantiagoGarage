@@ -167,24 +167,25 @@ export default function Inicio() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+          {/* En celular: 2 columnas, solo numero y nombre (la descripcion queda desde sm) */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             {SERVICIOS.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 0.1} y={40}>
                 <Link
                   href={`/servicios#${s.slug}`}
-                  className="flex flex-col h-full p-5 sm:p-7 rounded-xl sm:rounded-2xl transition-colors hover:border-[#16181D]"
+                  className="flex flex-col h-full p-4 sm:p-7 rounded-xl sm:rounded-2xl transition-colors hover:border-[#16181D]"
                   style={{ background: "#fff", border: "1px solid #E8E6E1" }}
                 >
                   <div className="flex items-baseline gap-3 mb-2">
                     <span className="font-display font-bold text-[13px] sm:text-[15px]" style={{ color: "#D0021B" }}>{s.n}</span>
-                    <span className="font-display text-[10px] sm:text-[11px] font-semibold tracking-[1px] uppercase" style={{ color: "#9CA3AF" }}>
+                    <span className="hidden sm:inline font-display text-[10px] sm:text-[11px] font-semibold tracking-[1px] uppercase" style={{ color: "#9CA3AF" }}>
                       {s.tag}
                     </span>
                   </div>
-                  <h3 className="font-display font-semibold text-[17px] sm:text-[20px] mb-2" style={{ letterSpacing: "-0.5px", color: "#16181D" }}>
+                  <h3 className="font-display font-semibold text-[15px] leading-snug sm:leading-normal sm:text-[20px] sm:mb-2" style={{ letterSpacing: "-0.5px", color: "#16181D" }}>
                     {s.name}
                   </h3>
-                  <p className="text-[13.5px] sm:text-[15px] leading-relaxed" style={{ color: "#6B7280" }}>{s.desc}</p>
+                  <p className="hidden sm:block text-[15px] leading-relaxed" style={{ color: "#6B7280" }}>{s.desc}</p>
                 </Link>
               </Reveal>
             ))}
