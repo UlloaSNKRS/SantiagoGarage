@@ -26,9 +26,9 @@ export const TRABAJOS: Trabajo[] = [
   { auto: "Nissan Kicks", descripcion: "Desabolladura y pintura de la puerta trasera derecha, incluyendo la recuperación de su sección interior.", ...foto("nissan-kicks") },
   { auto: "Chevrolet N300", descripcion: "Recuperación de la carrocería frontal mediante la reparación de los componentes afectados.", ...foto("chevrolet-n300") },
   { auto: "BMW Z3", descripcion: "Restauración de carrocería y renovación de pintura, preservando las líneas y la estética característica del modelo.", ...foto("bmw-z3") },
-  { auto: "SUV gris", descripcion: "Corrección de abolladuras y repintado de puertas para recuperar la continuidad de las líneas de la carrocería.", ...foto("suv-gris") },
-  { auto: "SUV blanco", descripcion: "Recuperación de puertas mediante desabolladura y pintura, procurando una terminación uniforme con el resto de la carrocería.", ...foto("suv-blanco") },
-  { auto: "SUV rojo", descripcion: "Desabolladura y pintura de puerta trasera y tapabarro, recuperando la geometría y continuidad visual de ambos paneles.", ...foto("suv-rojo") },
+  { auto: "Ford EcoSport", descripcion: "Corrección de abolladuras y repintado de puertas para recuperar la continuidad de las líneas de la carrocería.", ...foto("suv-gris") },
+  { auto: "Toyota RAV4", descripcion: "Recuperación de puertas mediante desabolladura y pintura, procurando una terminación uniforme con el resto de la carrocería.", ...foto("suv-blanco") },
+  { auto: "Toyota RAV4", descripcion: "Desabolladura y pintura de puerta trasera y tapabarro, recuperando la geometría y continuidad visual de ambos paneles.", ...foto("suv-rojo") },
   { auto: "Suzuki Grand Vitara", descripcion: "Renovación de la pintura del techo y capó para recuperar el brillo y la uniformidad del acabado exterior.", ...foto("suzuki-grand-vitara") },
   { auto: "Llanta MINI", descripcion: "Personalización de llanta mediante la aplicación de pintura en negro brillante, otorgándole una apariencia deportiva y elegante.", ...foto("llanta-mini") },
 ];
