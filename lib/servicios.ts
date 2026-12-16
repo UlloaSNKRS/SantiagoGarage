@@ -46,10 +46,10 @@ export const SERVICIOS: Servicio[] = [
   {
     n: "04",
     slug: "pulido",
-    name: "Pulido Espejo & Detailing",
+    name: "Pulido y detailing automotriz",
     tag: "Acabado showroom",
     desc: "Corrección multietapa del barniz. Eliminamos microrayaduras, marcas de pulidor y oxidación superficial. Brillo profundo y nítido con resultado nivel showroom.",
-    resumen: "Eliminamos microrayas y oxidación del barniz para un brillo nivel showroom.",
+    resumen: "Eliminamos microrayas y oxidación del barniz para recuperar el brillo y la profundidad de la pintura.",
     img: "https://images.unsplash.com/photo-1708805282706-f44730b7e527?w=800&q=80",
   },
   {

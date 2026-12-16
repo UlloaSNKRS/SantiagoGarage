@@ -47,7 +47,7 @@ export const TIPOS: ReglaTipo[] = [
   {
     id: "particular",
     nombre: "Reparación particular",
-    bajada: "El trabajo lo pagas tú, sin seguro de por medio",
+    bajada: "Reparación particular sin intervención de una aseguradora.",
     duracion: DURACION,
     franjas: { ...cadaDia([1, 2, 3, 4, 5], SEMANA), 6: SABADO },
     cupoDiario: null,
@@ -245,7 +245,7 @@ export function agendaDelTipo(
 
 /** Bajada de la agenda: la usan el inicio y /agendar. */
 export const TEXTO_AGENDA =
-  "Elige qué necesita tu auto y la hora que más te acomode, de lunes a sábado. Te llega la confirmación al correo.";
+  "Elige qué necesita tu auto y la hora que más te acomode, de lunes a sábado. Recibirás la confirmación en tu correo electrónico.";
 
 // ——— Fotos del daño ———
 // Se achican en el navegador antes de subir: una foto de celular pesa 3-5 MB

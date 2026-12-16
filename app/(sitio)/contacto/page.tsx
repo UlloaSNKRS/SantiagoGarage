@@ -33,7 +33,7 @@ export default function Contacto() {
               {[
                 { l: "Dirección", v: "Ureta Cox 1038, San Miguel, Santiago", href: "https://maps.google.com/?q=Ureta+Cox+1038+San+Miguel+Santiago" },
                 { l: "WhatsApp", v: TELEFONO_VISIBLE, href: WA_URL },
-                { l: "Email", v: EMAIL_CONTACTO, href: `mailto:${EMAIL_CONTACTO}` },
+                { l: "Correo electrónico", v: EMAIL_CONTACTO, href: `mailto:${EMAIL_CONTACTO}` },
                 { l: "Horario", v: HORARIO_VISIBLE, href: null },
                 { l: "Medios de pago", v: "Débito · Crédito · Transferencia · Efectivo", href: null },
               ].map((item) => (

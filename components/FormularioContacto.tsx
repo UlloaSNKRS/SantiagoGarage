@@ -96,7 +96,7 @@ export default function FormularioContacto() {
               Estamos para resolver tus dudas
             </p>
             <h2 className="font-display font-bold uppercase" style={{ fontSize: "clamp(32px,4vw,52px)", lineHeight: 1.1, letterSpacing: "-1.5px" }}>
-              Escríbenos
+              Solicita tu presupuesto
             </h2>
           </div>
         </Reveal>
@@ -118,7 +118,7 @@ export default function FormularioContacto() {
               <input id="telefono" name="telefono" type="tel" placeholder="+56 9 ..." required maxLength={17} value={form.telefono} onChange={handleChange} style={inputStyle} />
             </div>
             <div>
-              <label htmlFor="email" className={labelStyle}>Email</label>
+              <label htmlFor="email" className={labelStyle}>Correo electrónico</label>
               <input id="email" name="email" type="email" placeholder="tu@email.cl" maxLength={100} value={form.email} onChange={handleChange} style={inputStyle} />
             </div>
             <div>
@@ -149,7 +149,7 @@ export default function FormularioContacto() {
               className="font-display font-semibold text-[15px] px-12 py-4 rounded-full cursor-pointer transition-opacity hover:opacity-85"
               style={{ background: "#D0021B", color: "#fff", border: "none" }}
             >
-              Enviar
+              Solicitar cotización gratuita
             </button>
           </div>
           <p className="text-center text-[12px]" style={{ color: "#9CA3AF" }}>

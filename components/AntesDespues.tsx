@@ -153,12 +153,7 @@ export default function AntesDespues({ completa = false }: { completa?: boolean 
               style={{ border: "2px solid #16181D", color: "#16181D" }}
               aria-expanded={todos}
             >
-              {todos ? "Ver menos" : (
-                <>
-                  <span className="md:hidden">Ver más ({TRABAJOS.length - VISIBLES_CELULAR})</span>
-                  <span className="hidden md:inline">Ver más ({TRABAJOS.length - VISIBLES})</span>
-                </>
-              )}
+              {todos ? "Ver menos" : "Ver más trabajos"}
             </button>
           </div>
         )}

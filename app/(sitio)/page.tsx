@@ -33,10 +33,10 @@ const garantias = [
 const razones = [
   { n: "01", t: "Horno de pintura profesional", d: "Contamos con horno de secado propio. La pintura se cura a temperatura controlada, logrando un acabado de fábrica más resistente, brillante y duradero.", destacado: true },
   { n: "02", t: "Materiales de primer nivel", d: "Trabajamos con pinturas PPG y Glasurit, bajo los mismos estándares de calidad que utilizan los fabricantes europeos." },
-  { n: "03", t: "Tecnología de fábrica", d: "Cabina presurizada, escáner ADAS y laboratorio computarizado de igualación de color para un resultado preciso." },
-  { n: "04", t: "20 años de oficio", d: "Más de dos décadas de experiencia en la reparación de vehículos, desde modelos de uso diario hasta piezas de colección." },
+  { n: "03", t: "Tecnología especializada", d: "Cabina presurizada, escáner ADAS y laboratorio computarizado de igualación de color para un resultado preciso." },
+  { n: "04", t: "Más de 20 años de experiencia", d: "Más de dos décadas de experiencia en la reparación de vehículos, desde modelos de uso diario hasta piezas de colección." },
   { n: "05", t: "Gestión con aseguradoras", d: "Coordinamos presupuestos y peritajes directamente con su compañía de seguros, acompañándolo durante todo el proceso." },
-  { n: "06", t: "Todos los medios de pago", d: "Aceptamos débito, crédito, transferencia y efectivo, con la opción de pagar en cuotas con tarjeta de crédito.", destacado: true },
+  { n: "06", t: "Facilidades de pago", d: "Aceptamos débito, crédito, transferencia y efectivo, con la opción de pagar en cuotas con tarjeta de crédito.", destacado: true },
 ];
 
 const heroStagger = {
@@ -272,7 +272,7 @@ export default function Inicio() {
                 Agenda en línea
               </p>
               <h2 className="font-display font-bold uppercase mb-4" style={{ fontSize: "clamp(32px,4vw,52px)", lineHeight: 1.1, letterSpacing: "-1.5px" }}>
-                Agenda tu hora
+                Agenda tu evaluación
               </h2>
               <p className="text-[16px] font-light max-w-[560px] mx-auto" style={{ color: "#6B7280", lineHeight: 1.7 }}>
                 {TEXTO_AGENDA}
@@ -299,7 +299,7 @@ export default function Inicio() {
             </div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} className="shrink-0 relative z-10">
               <Link href="/contacto" className="font-display font-semibold text-[15px] px-8 py-4 rounded-full inline-block" style={{ background: "#fff", color: "#16181D" }}>
-                Ir a contacto
+                Solicitar cotización
               </Link>
             </motion.div>
           </div>

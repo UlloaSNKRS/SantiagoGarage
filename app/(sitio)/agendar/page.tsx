@@ -4,9 +4,9 @@ import AgendarHora from "@/components/AgendarHora";
 import { TEXTO_AGENDA } from "@/lib/agenda";
 
 export const metadata: Metadata = {
-  title: "Agenda tu hora",
+  title: "Agenda tu evaluación",
   description:
-    "Agenda tu hora en Santiago Garage, San Miguel: reparación particular, siniestro con aseguradora o evaluación y presupuesto. Te llega la confirmación al correo.",
+    "Agenda tu evaluación en Santiago Garage, San Miguel: reparación particular, siniestro con aseguradora o evaluación y presupuesto. Recibirás la confirmación en tu correo electrónico.",
   alternates: { canonical: "/agendar" },
 };
 
@@ -20,7 +20,7 @@ export default function Agendar() {
               Santiago Garage
             </p>
             <h1 className="font-display font-bold uppercase mb-5" style={{ fontSize: "clamp(42px,5.5vw,72px)", lineHeight: 1.05, letterSpacing: "-2px" }}>
-              Agenda tu hora
+              Agenda tu evaluación
             </h1>
             <p className="text-[17px] font-light max-w-[560px]" style={{ color: "#6B7280", lineHeight: 1.7 }}>
               {TEXTO_AGENDA}
