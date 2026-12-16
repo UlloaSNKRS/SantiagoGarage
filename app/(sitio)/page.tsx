@@ -6,31 +6,27 @@ import { TEXTO_AGENDA } from "@/lib/agenda";
 import Reveal from "@/components/anim/Reveal";
 import AntesDespues from "@/components/AntesDespues";
 import Tilt from "@/components/anim/Tilt";
-import CountUp from "@/components/anim/CountUp";
 import { GOOGLE_MAPS_URL, FOTO_INICIO, FOTO_INICIO_ENCUADRE } from "@/lib/site";
 import { SERVICIOS } from "@/lib/servicios";
 
-const Icono = {
-  barras: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 20V14M12 20V8M18 20V4" /></svg>,
-  personas: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
-  mapa: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>,
-  llave: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>,
-};
+/** Check rojo de las garantias del hero */
+const Check = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D0021B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 mt-[3px] sm:mt-1">
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
 
-/** Los mismos numeros que tenia el sitio, ahora en la barra oscura */
-const stats = [
-  { n: "20+", l: "Años de experiencia", icono: Icono.barras },
-  { n: "1.000+", l: "Vehículos reparados", icono: Icono.personas },
-  { n: "4,7★", l: "De 5 en Google Maps", icono: Icono.mapa, href: GOOGLE_MAPS_URL },
-  { n: "7+", l: "Servicios especializados", icono: Icono.llave },
-];
+/** Estrella llena, para la calificacion de Google */
+const Estrella = (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="#D0021B" aria-hidden="true">
+    <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+  </svg>
+);
 
-/** Bordes de la barra: 2x2 en movil, 4 en fila desde lg */
-const bordeConfianza = [
-  "",
-  "border-l",
-  "border-t lg:border-t-0 lg:border-l",
-  "border-l border-t lg:border-t-0",
+const garantias = [
+  "Cotización sin costo",
+  "Respondemos en menos de 24 horas",
+  "Trabajamos con todas las aseguradoras del mercado",
 ];
 
 const razones = [
@@ -61,7 +57,7 @@ export default function Inicio() {
   return (
     <>
       {/* HERO: dos columnas, segun el mockup del cliente */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(calc(100vh_-_164px),720px)]" style={{ paddingTop: 76 }}>
+      <section className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100vh,900px)]" style={{ paddingTop: 76 }}>
         {/* Texto */}
         <div className="flex items-center px-5 sm:px-10 lg:px-12 py-14 sm:py-20" style={{ background: "#F1EFEA" }}>
           <motion.div variants={heroStagger} initial="hidden" animate="show" className="max-w-[600px]">
@@ -101,9 +97,39 @@ export default function Inicio() {
                 </Link>
               </motion.div>
             </motion.div>
-            <motion.p variants={heroItem} className="text-[13px] mt-5 leading-relaxed" style={{ color: "#6B7280" }}>
-              Cotización sin costo · Respondemos en menos de 24 horas · Trabajamos con todas las aseguradoras del mercado
-            </motion.p>
+            {/* Garantias: una bajo otra en celular, en fila con wrap desde sm */}
+            <motion.ul variants={heroItem} className="list-none mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2.5 text-[15px] sm:text-[16px] leading-snug" style={{ color: "#16181D" }}>
+              {garantias.map((g) => (
+                <li key={g} className="flex items-start gap-2">
+                  {Check}
+                  <span>{g}</span>
+                </li>
+              ))}
+            </motion.ul>
+            {/* Prueba social: calificacion de Google y vehiculos reparados */}
+            <motion.div variants={heroItem} className="mt-7 pt-6 flex flex-col items-start sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center gap-x-6 gap-y-3" style={{ borderTop: "1px solid #E0DDD6" }}>
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 group"
+                aria-label="4,7 de 5 en Google Maps (abre Google Maps)"
+              >
+                <span className="flex items-center gap-0.5">
+                  {Estrella}{Estrella}{Estrella}{Estrella}{Estrella}
+                </span>
+                <span className="text-[14px] sm:text-[15px] group-hover:underline" style={{ color: "#4B5058" }}>
+                  <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1" style={{ color: "#16181D" }}>4,7</span>
+                  en Google Maps
+                </span>
+              </a>
+              {/* Separador solo cuando van en fila (mismos cortes que los botones) */}
+              <span className="hidden sm:block lg:hidden xl:block w-px h-6" style={{ background: "#D5D2CC" }} aria-hidden="true" />
+              <p className="text-[14px] sm:text-[15px]" style={{ color: "#4B5058" }}>
+                <span className="font-display font-bold text-[18px] sm:text-[20px] mr-1" style={{ color: "#16181D" }}>1.000+</span>
+                vehículos reparados
+              </p>
+            </motion.div>
           </motion.div>
         </div>
 
@@ -118,29 +144,6 @@ export default function Inicio() {
             animate={{ scale: 1 }}
             transition={{ duration: 6, ease: "easeOut" }}
           />
-        </div>
-      </section>
-
-      {/* NUMEROS: los mismos de antes, en la barra oscura del mockup */}
-      <section style={{ background: "#16181D" }} aria-label="Santiago Garage en números">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => {
-            const contenido = (
-              <>
-                <span className="mt-1 shrink-0" style={{ color: "#D0021B" }}>{s.icono}</span>
-                <span>
-                  <span className="block font-display font-bold text-[20px] sm:text-[22px] text-white leading-tight"><CountUp value={s.n} /></span>
-                  <span className="block text-[12px] sm:text-[13px] mt-0.5 leading-snug" style={{ color: "rgba(255,255,255,0.6)" }}>{s.l}</span>
-                </span>
-              </>
-            );
-            const clase = `flex items-start gap-3 px-5 sm:px-8 py-5 sm:py-6 border-white/10 ${bordeConfianza[i]}`;
-            return s.href ? (
-              <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" className={clase + " transition-colors hover:bg-white/5"}>{contenido}</a>
-            ) : (
-              <div key={i} className={clase}>{contenido}</div>
-            );
-          })}
         </div>
       </section>
 
