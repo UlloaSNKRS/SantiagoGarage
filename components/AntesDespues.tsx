@@ -32,8 +32,8 @@ function Tarjeta({ t }: { t: Trabajo }) {
         <Foto src={t.despues} alt={`${t.auto} después de la reparación`} etiqueta="Después" />
       </div>
       <figcaption className="px-4 sm:px-6 pt-4">
-        <p className="font-display font-semibold text-[16px] sm:text-[17px]" style={{ color: "#16181D" }}>{t.auto}</p>
-        <p className="text-[14px] sm:text-[15px] mt-1 leading-relaxed" style={{ color: "#4B5058" }}>{t.descripcion}</p>
+        <p className="font-display font-bold text-[16px] sm:text-[17px] leading-snug" style={{ color: "#16181D" }}>{t.auto}</p>
+        <p className="text-[14px] sm:text-[15px] mt-1.5 leading-relaxed break-words" style={{ color: "#3A3F47" }}>{t.descripcion}</p>
       </figcaption>
     </figure>
   );

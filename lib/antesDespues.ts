@@ -9,7 +9,7 @@
 export type Trabajo = {
   /** Auto, por ejemplo "Nissan Qashqai" */
   auto: string;
-  /** Lo que se le hizo, en una frase corta */
+  /** Lo que se le hizo (texto completo, sin cortes) */
   descripcion: string;
   antes: string;
   despues: string;
@@ -18,17 +18,17 @@ export type Trabajo = {
 const foto = (n: string) => ({ antes: `/trabajos/${n}-antes.jpg`, despues: `/trabajos/${n}-despues.jpg` });
 
 export const TRABAJOS: Trabajo[] = [
-  { auto: "MG ZS EV", descripcion: "Desabolladura y pintura de capot, pintura de tapabarro y parachoque delantero, cambio de airbag y cuadratura.", ...foto("mg-zs-ev") },
-  { auto: "Maserati GranTurismo", descripcion: "Reparación y pintura de parachoque delantero, y pulido.", ...foto("maserati") },
-  { auto: "Nissan Qashqai", descripcion: "Cuadratura, desabolladura interior de maleta y pintura de portalón, parachoque trasero y costado trasero derecho.", ...foto("nissan-qashqai") },
-  { auto: "Changan", descripcion: "Cuadratura, desabolladura de capot, parachoque delantero y tapabarros derecho e izquierdo.", ...foto("changan") },
-  { auto: "Audi A6", descripcion: "Reparación y pintura de la parte trasera.", ...foto("audi-a6") },
-  { auto: "Nissan Kicks", descripcion: "Desabolladura y pintura de puerta trasera derecha e interior.", ...foto("nissan-kicks") },
-  { auto: "Chevrolet N300", descripcion: "Reparación del frontal.", ...foto("chevrolet-n300") },
-  { auto: "BMW Z3", descripcion: "Reparación de carrocería y pintura.", ...foto("bmw-z3") },
-  { auto: "SUV gris", descripcion: "Desabolladura y pintura de puertas.", ...foto("suv-gris") },
-  { auto: "SUV blanco", descripcion: "Desabolladura y pintura de puertas.", ...foto("suv-blanco") },
-  { auto: "SUV rojo", descripcion: "Desabolladura y pintura de puerta trasera y tapabarro.", ...foto("suv-rojo") },
-  { auto: "Suzuki Grand Vitara", descripcion: "Pintura de techo y capot.", ...foto("suzuki-grand-vitara") },
-  { auto: "Llanta MINI", descripcion: "Pintura de llanta en negro brillante.", ...foto("llanta-mini") },
+  { auto: "MG ZS EV", descripcion: "Recuperación del frontal mediante cuadratura de carrocería, desabolladura y pintura de capó, pintura de tapabarro y parachoques delantero, junto con el reemplazo del airbag.", ...foto("mg-zs-ev") },
+  { auto: "Maserati GranTurismo", descripcion: "Restauración y pintura del parachoques delantero, complementadas con un pulido de terminación para recuperar el brillo y la uniformidad del acabado.", ...foto("maserati") },
+  { auto: "Nissan Qashqai", descripcion: "Cuadratura de carrocería, recuperación del interior del maletero y pintura de portalón, parachoques trasero y costado posterior derecho.", ...foto("nissan-qashqai") },
+  { auto: "Changan", descripcion: "Recuperación del frontal mediante cuadratura de carrocería y desabolladura de capó, parachoques delantero y ambos tapabarros.", ...foto("changan") },
+  { auto: "Audi A6", descripcion: "Reparación de la carrocería posterior y aplicación de pintura para recuperar la uniformidad y estética del vehículo.", ...foto("audi-a6") },
+  { auto: "Nissan Kicks", descripcion: "Desabolladura y pintura de la puerta trasera derecha, incluyendo la recuperación de su sección interior.", ...foto("nissan-kicks") },
+  { auto: "Chevrolet N300", descripcion: "Recuperación de la carrocería frontal mediante la reparación de los componentes afectados.", ...foto("chevrolet-n300") },
+  { auto: "BMW Z3", descripcion: "Restauración de carrocería y renovación de pintura, preservando las líneas y la estética característica del modelo.", ...foto("bmw-z3") },
+  { auto: "SUV gris", descripcion: "Corrección de abolladuras y repintado de puertas para recuperar la continuidad de las líneas de la carrocería.", ...foto("suv-gris") },
+  { auto: "SUV blanco", descripcion: "Recuperación de puertas mediante desabolladura y pintura, procurando una terminación uniforme con el resto de la carrocería.", ...foto("suv-blanco") },
+  { auto: "SUV rojo", descripcion: "Desabolladura y pintura de puerta trasera y tapabarro, recuperando la geometría y continuidad visual de ambos paneles.", ...foto("suv-rojo") },
+  { auto: "Suzuki Grand Vitara", descripcion: "Renovación de la pintura del techo y capó para recuperar el brillo y la uniformidad del acabado exterior.", ...foto("suzuki-grand-vitara") },
+  { auto: "Llanta MINI", descripcion: "Personalización de llanta mediante la aplicación de pintura en negro brillante, otorgándole una apariencia deportiva y elegante.", ...foto("llanta-mini") },
 ];
