@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TELEFONO_VISIBLE, TEL_URL } from "@/lib/site";
 import { abrirEntrada } from "./EntradaSecreta";
 
@@ -26,12 +26,63 @@ export default function Navbar() {
   const pathname = usePathname();
 
   /**
+   * En /contacto, "Cotizar" se marca cuando el formulario (#cotizar) ya llego
+   * a la mitad de la pantalla o la pagina llego al final; si no, se marca
+   * "Contacto". Mientras corre el scroll suave que lleva al formulario no se
+   * recalcula, para que la marca no salte de vuelta a "Contacto".
+   */
+  const [enCotizar, setEnCotizar] = useState(false);
+  const bloqueoHasta = useRef(0);
+  useEffect(() => {
+    if (pathname !== "/contacto") {
+      setEnCotizar(false);
+      return;
+    }
+    if (location.hash === "#cotizar") {
+      setEnCotizar(true);
+      bloqueoHasta.current = Date.now() + 1200;
+    }
+    function revisar() {
+      if (Date.now() < bloqueoHasta.current) return;
+      const form = document.getElementById("cotizar");
+      if (!form) return;
+      const alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      setEnCotizar(alFinal || form.getBoundingClientRect().top <= window.innerHeight / 2);
+    }
+    if (location.hash !== "#cotizar") revisar();
+    let pendiente = 0;
+    function alMover() {
+      cancelAnimationFrame(pendiente);
+      pendiente = requestAnimationFrame(revisar);
+    }
+    window.addEventListener("scroll", alMover, { passive: true });
+    window.addEventListener("resize", alMover);
+    return () => {
+      cancelAnimationFrame(pendiente);
+      window.removeEventListener("scroll", alMover);
+      window.removeEventListener("resize", alMover);
+    };
+  }, [pathname]);
+
+  function estaActivo(href: string) {
+    if (pathname === "/contacto") {
+      if (href === "/contacto#cotizar") return enCotizar;
+      if (href === "/contacto") return !enCotizar;
+    }
+    return pathname === href;
+  }
+
+  /**
    * Un link con ancla (#cotizar) a la pagina en que ya se esta: si la
    * direccion ya tenia ese ancla el navegador no se mueve, y el boton parece
    * no funcionar. Aca se baja hasta el destino siempre.
    */
   function irAlAncla(e: React.MouseEvent, href: string) {
     const [ruta, ancla] = href.split("#");
+    if (ruta === "/contacto") {
+      setEnCotizar(ancla === "cotizar");
+      bloqueoHasta.current = Date.now() + 1200;
+    }
     if (!ancla || ruta !== pathname) return; // otra pagina: Next navega y baja solo
     const destino = document.getElementById(ancla);
     if (!destino) return;
@@ -73,7 +124,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-8">
           <ul className="flex items-center gap-7 list-none">
             {links.map((l) => {
-              const activo = pathname === l.href;
+              const activo = estaActivo(l.href);
               return (
                 <li key={l.label}>
                   <Link
@@ -134,7 +185,7 @@ export default function Navbar() {
                   irAlAncla(e, l.href);
                 }}
                 className="font-display text-[17px] font-medium block py-3"
-                style={{ color: pathname === l.href ? "#D0021B" : "#16181D" }}
+                style={{ color: estaActivo(l.href) ? "#D0021B" : "#16181D" }}
               >
                 {l.label}
               </Link>
