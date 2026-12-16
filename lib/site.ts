@@ -43,7 +43,7 @@ export function enlaceWhatsApp(telefono: string): string | null {
 /** Horario de atencion. Unico lugar donde se define: de aqui salen el pie,
  *  contacto, la descripcion para Google y los datos estructurados. */
 export const HORARIO = {
-  semana: { abre: "08:30", cierra: "18:30" }, // lunes a viernes
+  semana: { abre: "08:30", cierra: "19:30" }, // lunes a viernes
   sabado: { abre: "09:00", cierra: "14:00" },
 } as const;
 
