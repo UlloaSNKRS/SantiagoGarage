@@ -58,7 +58,7 @@ export default function Inicio() {
   return (
     <>
       {/* HERO: dos columnas, segun el mockup del cliente */}
-      {/* Celular: sin foto, fondo claro. Tablet: la foto va de fondo (oscurecida)
+      {/* Celular: fondo claro y la foto aparte, debajo. Tablet: la foto va de fondo (oscurecida)
           detras del texto. Desde lg vuelven las dos columnas. */}
       <section className="relative grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100vh,900px)]" style={{ paddingTop: 76 }}>
         {/* Texto */}
@@ -148,10 +148,19 @@ export default function Inicio() {
             animate={{ scale: 1 }}
             transition={{ duration: 6, ease: "easeOut" }}
           />
-          {/* Oscurecido para que el texto blanco se lea (solo tablet; en celular no hay foto) */}
+          {/* Oscurecido para que el texto blanco se lea (solo tablet; en celular la foto va aparte, abajo) */}
           <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(180deg, rgba(14,15,18,0.72) 0%, rgba(14,15,18,0.62) 45%, rgba(14,15,18,0.82) 100%)" }} aria-hidden="true" />
         </div>
       </section>
+
+      {/* Celular: la foto del taller completa, debajo del hero (sin texto encima) */}
+      <div className="sm:hidden" style={{ background: "#16181D" }}>
+        <img
+          src={FOTO_INICIO}
+          alt="Autos en reparación dentro del taller Santiago Garage"
+          className="block w-full aspect-[4/3] object-cover"
+        />
+      </div>
 
       {/* Celular: garantias debajo del hero, sobre fondo blanco */}
       <ul className="sm:hidden list-none px-5 py-6 flex flex-col gap-2.5 text-[15px] leading-snug" style={{ background: "#fff", color: "#16181D", borderBottom: "1px solid #E8E6E1" }}>
