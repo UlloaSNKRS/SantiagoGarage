@@ -9,8 +9,8 @@ import { variable } from "@/lib/variables";
  * 10:00 en Chile en verano y las 9:00 en invierno).
  *
  * 1. Latido, para que Supabase no pause el proyecto. El plan gratis duerme la
- *    base tras una semana sin "actividad suficiente", y entonces el panel y la
- *    agenda dejan de funcionar hasta que alguien la despierta a mano. Escribe,
+ *    base tras una semana sin "actividad suficiente", y entonces la
+ *    agenda deja de funcionar hasta que alguien la despierta a mano. Escribe,
  *    no solo lee: en octubre de 2026 la base se pauso igual con un latido que
  *    solo contaba filas. Si la tabla latido todavia no existe, por lo menos lee.
  * 2. Borra las fotos de citas viejas.

@@ -311,7 +311,7 @@ export async function avisarReserva(c: Cita, fotos: Uint8Array[] = []): Promise<
 /**
  * Avisa la cancelacion y saca la hora de los dos calendarios (mismo uid,
  * METHOD:CANCEL). `porCliente`: la cancelo el propio cliente desde el
- * recordatorio de WhatsApp, y no el taller desde el panel.
+ * recordatorio de WhatsApp.
  */
 export async function avisarCancelacion(c: Cita, porCliente = false): Promise<{ cliente: boolean; taller: boolean }> {
   if (!correoConfigurado()) return { cliente: false, taller: false };

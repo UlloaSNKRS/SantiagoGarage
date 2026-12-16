@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { WA_URL, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, INSTAGRAM_URL } from "@/lib/site";
-import { BotonEntrada } from "./EntradaSecreta";
 
 export default function Footer() {
   return (
@@ -111,7 +110,6 @@ export default function Footer() {
           </span>
           <span className="flex items-center gap-3 text-[13px]" style={{ color: "#9CA3AF" }}>
             Desabolladura & Pintura Automotriz
-            <BotonEntrada />
           </span>
         </div>
       </div>

@@ -5,8 +5,7 @@ import "server-only";
  *
  * Pasa seguido: se pega una clave en Vercel con las comillas que llevaba en el
  * .env, o con un espacio que se arrastró al copiar, y despues nadie entiende
- * por que "la clave correcta" no funciona. Ya nos pasó con la del panel y con
- * la del correo.
+ * por que "la clave correcta" no funciona. Ya nos pasó con la del correo.
  *
  * Solo se limpian los extremos: si el valor lleva comillas o espacios adentro,
  * quedan intactos.
