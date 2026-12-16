@@ -111,11 +111,26 @@ function destacado(titulo: string, bajada: string): string {
   </table>`;
 }
 
+/**
+ * La opcion que el cliente eligio en "Tipo de atencion" (particular,
+ * aseguradora o evaluacion), en rojo y arriba del aviso al taller, para que
+ * se vea de una.
+ */
+function opcionElegida(nombre: string, bajada: string): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px">
+    <tr><td style="background:#D0021B;border-radius:10px;padding:14px 16px">
+      <p style="font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#FFD9DD;margin:0 0 4px">Tipo de atención elegido</p>
+      <p style="font-size:19px;line-height:1.3;font-weight:bold;color:#fff;margin:0">${escapar(nombre)}</p>
+      <p style="font-size:14px;line-height:1.5;color:#FFE5E8;margin:4px 0 0">${escapar(bajada)}</p>
+    </td></tr>
+  </table>`;
+}
+
 function evento(c: Cita, metodo: EventoCalendario["metodo"], paraTaller: boolean): string {
   const r = regla(c.tipo);
   const remitente = variable("SMTP_USER");
   const detalle = paraTaller
-    ? [r.nombre, ...datosDelCliente(c)]
+    ? [`Tipo de atención: ${r.nombre}`, ...datosDelCliente(c)]
     : [
         `${r.nombre} en Santiago Garage.`,
         `Dirección: ${DIRECCION}`,
@@ -206,7 +221,7 @@ export async function avisarReserva(c: Cita, fotos: Uint8Array[] = []): Promise<
     `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">Hola ${escapar(nombre)},</p>
       <p style="font-size:16px;line-height:1.6;margin:0 0 16px">Tu hora quedó reservada. Te esperamos en el taller.</p>
       ${tabla([
-        ["Atención", escapar(r.nombre)],
+        ["Tipo de atención", escapar(r.nombre)],
         ["Día", escapar(mayuscula(dia))],
         ["Hora", escapar(horario)],
         ["Dónde", `<a href="${GOOGLE_MAPS_URL}" style="color:#16181D">${escapar(DIRECCION)}</a>`],
@@ -226,7 +241,7 @@ export async function avisarReserva(c: Cita, fotos: Uint8Array[] = []): Promise<
     "",
     "Tu hora quedó reservada. Te esperamos en el taller.",
     "",
-    `Atención: ${r.nombre}`,
+    `Tipo de atención: ${r.nombre}`,
     `Día: ${mayuscula(dia)}`,
     `Hora: ${horario}`,
     `Dónde: ${DIRECCION}`,
@@ -254,8 +269,8 @@ export async function avisarReserva(c: Cita, fotos: Uint8Array[] = []): Promise<
   const htmlTaller = marco(
     `<p style="font-size:13px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#D0021B;margin:0 0 8px">Nueva hora desde la web</p>
       <p style="font-size:20px;line-height:1.35;font-weight:bold;margin:0 0 16px">${escapar(mayuscula(dia))}, ${escapar(horario)}</p>
+      ${opcionElegida(r.nombre, r.bajada)}
       ${tabla([
-        ["Atención", escapar(r.nombre)],
         ["Cliente", escapar(c.nombre)],
         ["Teléfono", wa ? `<a href="${wa}" style="color:#16181D">${escapar(c.telefono)}</a>` : escapar(c.telefono)],
         ["Correo", `<a href="mailto:${escapar(c.email)}" style="color:#16181D">${escapar(c.email)}</a>`],
@@ -273,7 +288,7 @@ export async function avisarReserva(c: Cita, fotos: Uint8Array[] = []): Promise<
     "Nueva hora desde la web",
     "",
     `${mayuscula(dia)}, ${horario}`,
-    `Atención: ${r.nombre}`,
+    `Tipo de atención elegido: ${r.nombre} (${r.bajada})`,
     ...datosDelCliente(c),
     ...(fotos.length ? [`Fotos: ${fotos.length} adjunta${fotos.length === 1 ? "" : "s"} en este correo`] : []),
     "",
