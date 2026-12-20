@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import NortiaCredit from "@/components/NortiaCredit";
 import { WA_URL, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, INSTAGRAM_URL, GOOGLE_MAPS_URL } from "@/lib/site";
 
 export default function Footer() {
@@ -102,23 +103,14 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* BOTTOM */}
-      <div className="px-5 sm:px-10 py-5" style={{ borderTop: "1px solid #F0EEE9" }}>
-        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+      {/* BOTTOM: copyright y credito del desarrollador.
+          En celular queda espacio abajo para que el boton flotante de WhatsApp no tape la tarjeta. */}
+      <div className="px-4 sm:px-10 pt-6 pb-[100px] sm:pb-6" style={{ borderTop: "1px solid #F0EEE9" }}>
+        <div className="max-w-[1200px] mx-auto flex flex-col items-center gap-5 text-center">
           <span className="text-[13px]" style={{ color: "#6B7280" }}>
             © 2026 Santiago Garage SPA · Todos los derechos reservados
           </span>
-          <span className="text-[13px]" style={{ color: "#6B7280" }}>
-            Creado por{" "}
-            <a
-              href="https://norteadigital.cl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-[#16181D] transition-colors"
-            >
-              norteadigital.cl
-            </a>
-          </span>
+          <NortiaCredit variante="clara" />
         </div>
       </div>
 
