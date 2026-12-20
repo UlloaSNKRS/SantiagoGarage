@@ -110,7 +110,7 @@ export default function Footer() {
           <span className="text-[13px]" style={{ color: "#6B7280" }}>
             © 2026 Santiago Garage SPA · Todos los derechos reservados
           </span>
-          <NortiaCredit variante="clara" />
+          <NortiaCredit variante="oscura" />
         </div>
       </div>
 

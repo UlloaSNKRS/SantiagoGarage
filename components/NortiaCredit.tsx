@@ -1,69 +1,58 @@
 /**
  * Credito del desarrollador (Nortia Digital) para el pie de pagina.
- * Reutilizable en otros sitios: variante "clara" para footers claros y
- * "oscura" para footers oscuros. Toda la tarjeta es un unico enlace.
+ * Reutilizable en otros sitios: variante "oscura" (fondo grafito) y "clara".
+ * Solo el nombre «Nortia Digital» es enlace.
  */
 
 type Variante = "clara" | "oscura";
 
 const COLORES: Record<Variante, Record<string, string>> = {
-  clara: {
-    "--nc-fondo": "#F8FAFC",
-    "--nc-borde": "#E2E8F0",
-    "--nc-borde-hover": "#38BDF8",
-    "--nc-texto": "#16181D",
-    "--nc-suave": "#64748B",
-    "--nc-acento": "#0369A1",
-    "--nc-foco": "#0369A1",
-  },
   oscura: {
     "--nc-fondo": "#1F2328",
     "--nc-borde": "rgba(255,255,255,0.12)",
-    "--nc-borde-hover": "#7DD3FC",
-    "--nc-texto": "#FFFFFF",
     "--nc-suave": "#A1A9B4",
+    "--nc-nombre": "#FFFFFF",
     "--nc-acento": "#7DD3FC",
-    "--nc-foco": "#7DD3FC",
+  },
+  clara: {
+    "--nc-fondo": "#F8FAFC",
+    "--nc-borde": "#E2E8F0",
+    "--nc-suave": "#64748B",
+    "--nc-nombre": "#16181D",
+    "--nc-acento": "#0369A1",
   },
 };
 
 export default function NortiaCredit({
-  variante = "clara",
+  variante = "oscura",
   className = "",
 }: {
   variante?: Variante;
   className?: string;
 }) {
   return (
-    <a
-      href="https://nortiadigital.cl"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Diseño y desarrollo por Nortia Digital. ¿Quieres una web para tu negocio? (abre en una pestaña nueva)"
+    <div
       style={COLORES[variante] as React.CSSProperties}
-      className={`group mx-auto flex w-full max-w-[560px] flex-col items-start gap-3 rounded-[14px] border p-5 text-left
-        bg-[var(--nc-fondo)] border-[var(--nc-borde)]
-        transition-[border-color,box-shadow] duration-200 ease-out
-        hover:border-[var(--nc-borde-hover)] hover:shadow-[0_0_0_1px_var(--nc-borde-hover)]
-        focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--nc-foco)]
-        motion-reduce:transition-none
-        min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-6 ${className}`}
+      className={`mx-auto flex w-fit max-w-full items-center gap-3.5 rounded-[14px] border px-4 py-4 text-left
+        bg-[var(--nc-fondo)] border-[var(--nc-borde)] min-[400px]:gap-6 min-[400px]:px-5 sm:gap-8 ${className}`}
     >
-      <span className="flex min-w-0 flex-col">
-        <span className="text-[12.5px] leading-tight text-[var(--nc-suave)]">Diseño y desarrollo por</span>
-        <span className="mt-1 text-[19px] font-semibold leading-tight tracking-[-0.01em] text-[var(--nc-texto)]">
-          Nortia Digital
-        </span>
+      <span className="min-w-0 text-[12.5px] font-normal leading-snug text-[var(--nc-suave)]">
+        Diseñado y desarrollado por
       </span>
-      <span className="flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[var(--nc-acento)]">
-        ¿Quieres una web para tu negocio?
-        <span
-          aria-hidden="true"
-          className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-        >
-          ↗
-        </span>
-      </span>
-    </a>
+      <a
+        href="https://nortiadigital.cl"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="shrink-0 whitespace-nowrap rounded-[4px] text-[clamp(20px,6.4vw,24px)] font-bold leading-none tracking-[-0.01em]
+          text-[var(--nc-nombre)] underline decoration-transparent decoration-1 underline-offset-[5px]
+          transition-colors duration-200 ease-out
+          hover:text-[var(--nc-acento)] hover:decoration-[var(--nc-acento)]
+          focus-visible:text-[var(--nc-acento)] focus-visible:decoration-[var(--nc-acento)]
+          focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--nc-acento)]
+          motion-reduce:transition-none"
+      >
+        Nortia Digital
+      </a>
+    </div>
   );
 }
