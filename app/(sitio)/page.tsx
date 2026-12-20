@@ -96,7 +96,7 @@ export default function Inicio() {
               </motion.div>
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Link
-                  href="#trabajos-realizados"
+                  href="/resultados"
                   className="flex items-center justify-center font-display font-semibold text-[15px] px-7 py-4 rounded-lg transition-colors border-2 border-[#16181D] text-[#16181D] hover:bg-[#16181D] hover:text-white sm:border-white sm:text-white sm:hover:bg-white sm:hover:text-[#16181D] lg:border-[#16181D] lg:text-[#16181D] lg:hover:bg-[#16181D] lg:hover:text-white"
                 >
                   Ver trabajos realizados
