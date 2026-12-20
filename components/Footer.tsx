@@ -108,6 +108,17 @@ export default function Footer() {
           <span className="text-[13px]" style={{ color: "#6B7280" }}>
             © 2026 Santiago Garage SPA · Todos los derechos reservados
           </span>
+          <span className="text-[13px]" style={{ color: "#6B7280" }}>
+            Creado por{" "}
+            <a
+              href="https://norteadigital.cl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-[#16181D] transition-colors"
+            >
+              norteadigital.cl
+            </a>
+          </span>
         </div>
       </div>
 
