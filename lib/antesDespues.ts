@@ -18,6 +18,8 @@ export type Trabajo = {
 const foto = (n: string) => ({ antes: `/trabajos/${n}-antes.jpg`, despues: `/trabajos/${n}-despues.jpg` });
 
 export const TRABAJOS: Trabajo[] = [
+  { auto: "Infiniti Q30", descripcion: "Desabolladura y pintura de ambos tapabarros y reparación y pintura del parachoques delantero.", ...foto("infiniti-q30") },
+  { auto: "Maserati GranTurismo", descripcion: "Restauración y pintura del parachoques delantero, complementadas con un pulido de terminación para recuperar el brillo y la uniformidad del acabado.", ...foto("maserati") },
   { auto: "Suzuki Vitara", descripcion: "Reparación de impacto trasero, recuperación de portalón y parachoques.", ...foto("suzuki-vitara") },
   { auto: "Nissan Sentra", descripcion: "Restauración de pintura exterior, recuperación del color y brillo.", ...foto("nissan-rojo") },
   { auto: "Toyota Land Cruiser Prado", descripcion: "Restauración de pintura y recuperación estética del sector delantero.", ...foto("toyota-prado-negro") },
@@ -28,9 +30,7 @@ export const TRABAJOS: Trabajo[] = [
   { auto: "Toyota Corolla", descripcion: "Desabolladura y pintura completa de carrocería.", ...foto("toyota-corolla") },
   { auto: "SsangYong Rexton", descripcion: "Desabolladura y pintura de costado trasero derecho y bafle interior.", ...foto("ssangyong-rexton") },
   { auto: "MG4", descripcion: "Reparación frontal, pintura de capó, tapabarro y parachoques, cambio de airbag y cuadratura.", ...foto("mg-zs-ev") },
-  { auto: "Infiniti Q30", descripcion: "Desabolladura y pintura de ambos tapabarros y reparación y pintura del parachoques delantero.", ...foto("infiniti-q30") },
   { auto: "Toyota Land Cruiser Prado", descripcion: "Desabolladura y pintura completa, recuperando el brillo y acabado exterior.", ...foto("toyota-prado") },
-  { auto: "Maserati GranTurismo", descripcion: "Restauración y pintura del parachoques delantero, complementadas con un pulido de terminación para recuperar el brillo y la uniformidad del acabado.", ...foto("maserati") },
   { auto: "Nissan Qashqai", descripcion: "Cuadratura de carrocería, recuperación del interior del maletero y pintura de portalón, parachoques trasero y costado posterior derecho.", ...foto("nissan-qashqai") },
   { auto: "Changan", descripcion: "Recuperación del frontal mediante cuadratura de carrocería y desabolladura de capó, parachoques delantero y ambos tapabarros.", ...foto("changan") },
   { auto: "Audi A6", descripcion: "Reparación de la carrocería posterior y aplicación de pintura para recuperar la uniformidad y estética del vehículo.", ...foto("audi-a6") },
