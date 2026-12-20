@@ -108,9 +108,6 @@ export default function Footer() {
           <span className="text-[13px]" style={{ color: "#6B7280" }}>
             © 2026 Santiago Garage SPA · Todos los derechos reservados
           </span>
-          <span className="flex items-center gap-3 text-[13px]" style={{ color: "#6B7280" }}>
-            Desabolladura & Pintura Automotriz
-          </span>
         </div>
       </div>
 
