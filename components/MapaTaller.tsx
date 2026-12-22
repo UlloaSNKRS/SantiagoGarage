@@ -2,7 +2,7 @@
 /**
  * Mapa propio del taller (pagina Contacto): MapLibre GL JS con el estilo
  * gratuito de OpenFreeMap, sin clave de API. Los colores del mapa se pintan
- * con los de la marca y el marcador es un circulo con la foto del taller que
+ * con los de la marca y el marcador es un circulo con el logo del taller que
  * cae con rebote y abre una tarjeta con direccion y horario.
  * La atribucion de OpenFreeMap / OpenStreetMap queda siempre visible (lo exige la licencia).
  */
@@ -118,14 +118,14 @@ export default function MapaTaller() {
         m.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-left");
         m.on("error", () => {});
 
-        // Marcador: circulo con la foto del taller
+        // Marcador: circulo con el logo del taller
         const marcador = document.createElement("button");
         marcador.type = "button";
         marcador.className = "sg-marcador";
         marcador.setAttribute("aria-label", "Santiago Garage: ver dirección y horario");
         marcador.innerHTML = `<span class="sg-marcador-cuerpo"><span class="sg-marcador-foto"></span><span class="sg-marcador-punta"></span></span>`;
 
-        const popup = new maplibregl.Popup({ offset: [0, -78], closeButton: true, maxWidth: "280px", className: "sg-popup" })
+        const popup = new maplibregl.Popup({ offset: [0, -96], closeButton: true, maxWidth: "280px", className: "sg-popup" })
           .setHTML(tarjetaHTML());
 
         // Metro Lo Vial

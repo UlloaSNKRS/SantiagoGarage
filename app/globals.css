@@ -41,14 +41,14 @@ body {
 
 /* ===== Mapa del taller (components/MapaTaller.tsx) ===== */
 /* MapLibre mueve el marcador con transform: la animacion va en el hijo, no en el boton */
-.sg-marcador { width: 66px; height: 78px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sg-marcador { width: 84px; height: 96px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sg-marcador-cuerpo {
-  position: relative; display: block; width: 66px; height: 78px;
+  position: relative; display: block; width: 84px; height: 96px;
   animation: sg-caer 0.9s cubic-bezier(.28,.84,.42,1) both;
 }
 .sg-marcador-foto {
-  position: absolute; top: 0; left: 0; width: 66px; height: 66px; border-radius: 9999px;
-  background: #16181D url("/mapa-taller.jpg") center / cover no-repeat;
+  position: absolute; top: 0; left: 0; width: 84px; height: 84px; border-radius: 9999px;
+  background: #fff url("/logo-nav.png") center / 94% auto no-repeat;
   border: 3px solid #fff; box-shadow: 0 0 0 3px #D0021B, 0 8px 22px rgba(22,24,29,.35);
   transition: transform .2s ease;
 }
