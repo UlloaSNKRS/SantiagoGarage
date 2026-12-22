@@ -1,6 +1,7 @@
 "use client";
 import Reveal from "@/components/anim/Reveal";
 import FormularioContacto from "@/components/FormularioContacto";
+import MapaTaller from "@/components/MapaTaller";
 import { WA_URL, WA_COTIZAR, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, GOOGLE_MAPS_URL } from "@/lib/site";
 
 export default function Contacto() {
@@ -79,30 +80,9 @@ export default function Contacto() {
             </div>
           </div>
 
-          {/* MAP */}
+          {/* MAPA: MapLibre + OpenFreeMap con los colores de la marca */}
           <div className="relative rounded-2xl overflow-hidden" style={{ border: "1px solid #E8E6E1", minHeight: 560 }}>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.8!2d-70.6607!3d-33.4987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662d00e0b4a3f4f%3A0x0!2sUreta+Cox+1038%2C+San+Miguel%2C+Regi%C3%B3n+Metropolitana!5e0!3m2!1ses!2scl!4v1700000000000!5m2!1ses!2scl"
-              width="100%"
-              height="100%"
-              style={{ border: 0, display: "block", minHeight: 560 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Santiago Garage — Ureta Cox 1038, San Miguel"
-              allowFullScreen
-            />
-            {/* Overlay clickeable que abre Google Maps */}
-            <a
-              href={GOOGLE_MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute inset-0"
-              aria-label="Abrir en Google Maps"
-            />
-            <div className="absolute bottom-5 right-5 pointer-events-none flex items-center gap-2 px-5 py-3 rounded-full font-display font-semibold text-[13px]" style={{ background: "#16181D", color: "#fff" }}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Abrir en Maps
-            </div>
+            <MapaTaller />
           </div>
 
         </div>

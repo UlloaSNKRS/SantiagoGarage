@@ -38,3 +38,51 @@ body {
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-thumb { background: #D5D2CC; }
+
+/* ===== Mapa del taller (components/MapaTaller.tsx) ===== */
+/* MapLibre mueve el marcador con transform: la animacion va en el hijo, no en el boton */
+.sg-marcador { width: 66px; height: 78px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sg-marcador-cuerpo {
+  position: relative; display: block; width: 66px; height: 78px;
+  animation: sg-caer 0.9s cubic-bezier(.28,.84,.42,1) both;
+}
+.sg-marcador-foto {
+  position: absolute; top: 0; left: 0; width: 66px; height: 66px; border-radius: 9999px;
+  background: #16181D url("/mapa-taller.jpg") center / cover no-repeat;
+  border: 3px solid #fff; box-shadow: 0 0 0 3px #D0021B, 0 8px 22px rgba(22,24,29,.35);
+  transition: transform .2s ease;
+}
+.sg-marcador-punta {
+  position: absolute; left: 50%; bottom: 0; width: 14px; height: 14px; margin-left: -7px;
+  background: #D0021B; transform: rotate(45deg); border-radius: 2px; z-index: -1;
+}
+.sg-marcador:hover .sg-marcador-foto, .sg-marcador:focus-visible .sg-marcador-foto { transform: scale(1.06); }
+.sg-marcador:focus-visible { outline: none; }
+.sg-marcador:focus-visible .sg-marcador-foto { box-shadow: 0 0 0 3px #D0021B, 0 0 0 6px #fff, 0 0 0 8px #16181D; }
+@keyframes sg-caer {
+  0% { transform: translateY(-140px); opacity: 0; }
+  55% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(-22px); }
+  85% { transform: translateY(0); }
+  93% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .sg-marcador-cuerpo { animation: none; } }
+
+.sg-popup .maplibregl-popup-content {
+  padding: 18px 20px 20px; border-radius: 16px; box-shadow: 0 14px 40px rgba(22,24,29,.22);
+  font-family: var(--font-manrope), sans-serif; color: #16181D;
+}
+.sg-popup .maplibregl-popup-close-button { font-size: 20px; width: 32px; height: 32px; right: 4px; top: 4px; color: #6B7280; border-radius: 9999px; }
+.sg-tarjeta-etq { font-family: var(--font-archivo), sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #D0021B; margin-bottom: 4px; }
+.sg-tarjeta-tit { font-family: var(--font-archivo), sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 12px; }
+.sg-tarjeta-dato { font-size: 14px; line-height: 1.45; margin-bottom: 10px; }
+.sg-tarjeta-dato span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #6B7280; }
+.sg-tarjeta-btn {
+  display: block; text-align: center; margin-top: 14px; padding: 11px 16px; border-radius: 9999px;
+  background: #16181D; color: #fff; font-family: var(--font-archivo), sans-serif; font-weight: 600; font-size: 14px;
+}
+.sg-tarjeta-btn:hover { background: #D0021B; }
+.sg-tarjeta-btn:focus-visible { outline: 2px solid #D0021B; outline-offset: 3px; }
+.sg-popup .maplibregl-popup-close-button:focus-visible { outline: 2px solid #D0021B; }
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib { font-size: 11px; white-space: normal; max-width: calc(100vw - 80px); border-radius: 0 8px 0 0; }

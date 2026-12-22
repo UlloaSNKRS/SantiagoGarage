@@ -1,0 +1,173 @@
+"use client";
+/**
+ * Mapa propio del taller (pagina Contacto): MapLibre GL JS con el estilo
+ * gratuito de OpenFreeMap, sin clave de API. Los colores del mapa se pintan
+ * con los de la marca y el marcador es un circulo con la foto del taller que
+ * cae con rebote y abre una tarjeta con direccion y horario.
+ * La atribucion de OpenFreeMap / OpenStreetMap queda siempre visible (lo exige la licencia).
+ */
+import { useEffect, useRef, useState } from "react";
+import type { Map as MapaML, StyleSpecification } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { DIRECCION, GOOGLE_MAPS_URL, HORARIO_VISIBLE } from "@/lib/site";
+
+/** Ureta Cox 1038, San Miguel [longitud, latitud], segun OpenStreetMap */
+export const UBICACION_TALLER: [number, number] = [-70.65128, -33.49792];
+
+const ESTILO_URL = "https://tiles.openfreemap.org/styles/positron";
+
+// Paleta de la marca
+const C = {
+  fondo: "#F4F2EE",
+  agua: "#D3DADF",
+  verde: "#E3E6DC",
+  edificio: "#E9E6E0",
+  calle: "#FFFFFF",
+  borde: "#E1DDD5",
+  principal: "#F2C9CE",
+  bordePrincipal: "#E3A3AB",
+  texto: "#16181D",
+  textoSuave: "#6B7280",
+};
+
+const tiene = (id: string, ...p: string[]) => p.some((x) => id.includes(x));
+
+/** Recolorea el estilo Positron con los colores de la marca. */
+function pintarEstilo(estilo: StyleSpecification): StyleSpecification {
+  const layers = estilo.layers.map((capa) => {
+    const l = { ...capa, paint: { ...("paint" in capa ? capa.paint : {}) } } as typeof capa & { paint: Record<string, unknown> };
+    const id = l.id.toLowerCase();
+    const sl = ("source-layer" in l ? (l["source-layer"] as string) : "") || "";
+    if (l.type === "background") l.paint["background-color"] = C.fondo;
+    else if (l.type === "fill") {
+      if (sl === "water" || tiene(id, "water")) l.paint["fill-color"] = C.agua;
+      else if (sl === "park" || tiene(id, "park", "wood", "grass", "landcover", "forest")) l.paint["fill-color"] = C.verde;
+      else if (sl === "building" || tiene(id, "building")) l.paint["fill-color"] = C.edificio;
+    } else if (l.type === "line") {
+      if (sl === "waterway" || tiene(id, "water")) l.paint["line-color"] = C.agua;
+      else if (sl === "transportation" && !tiene(id, "railway")) {
+        const mayor = tiene(id, "motorway", "trunk", "primary", "major");
+        const borde = tiene(id, "casing", "outline");
+        l.paint["line-color"] = mayor ? (borde ? C.bordePrincipal : C.principal) : borde ? C.borde : C.calle;
+      }
+    } else if (l.type === "symbol") {
+      l.paint["text-color"] = tiene(id, "water") ? "#7C8A95" : tiene(id, "road", "highway", "street") ? C.textoSuave : C.texto;
+      l.paint["text-halo-color"] = C.fondo;
+      l.paint["text-halo-width"] = 1.4;
+    }
+    return l;
+  });
+  return { ...estilo, layers } as StyleSpecification;
+}
+
+function tarjetaHTML() {
+  const e = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  return `
+    <div class="sg-tarjeta">
+      <p class="sg-tarjeta-etq">Santiago Garage</p>
+      <p class="sg-tarjeta-tit">Desabolladura y pintura</p>
+      <p class="sg-tarjeta-dato"><span>Dirección</span>${e(DIRECCION)}</p>
+      <p class="sg-tarjeta-dato"><span>Horario</span>${e(HORARIO_VISIBLE)}</p>
+      <a class="sg-tarjeta-btn" href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+    </div>`;
+}
+
+export default function MapaTaller() {
+  const caja = useRef<HTMLDivElement>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const el = caja.current;
+    if (!el) return;
+    let mapa: MapaML | null = null;
+    let cancelado = false;
+
+    async function crear() {
+      try {
+        const [maplibregl, res] = await Promise.all([
+          import("maplibre-gl"),
+          fetch(ESTILO_URL),
+        ]);
+        if (!res.ok) throw new Error("estilo");
+        const estilo = pintarEstilo(await res.json());
+        if (cancelado || !el) return;
+
+        const m = new maplibregl.Map({
+          container: el,
+          style: estilo,
+          center: UBICACION_TALLER,
+          zoom: 15.5,
+          attributionControl: false,
+          cooperativeGestures: true,
+          locale: {
+            "CooperativeGesturesHandler.WindowsHelpText": "Use Ctrl + rueda del mouse para acercar el mapa",
+            "CooperativeGesturesHandler.MacHelpText": "Use ⌘ + rueda del mouse para acercar el mapa",
+            "CooperativeGesturesHandler.MobileHelpText": "Use dos dedos para mover el mapa",
+            "NavigationControl.ZoomIn": "Acercar",
+            "NavigationControl.ZoomOut": "Alejar",
+            "NavigationControl.ResetBearing": "Orientar al norte",
+          },
+        });
+        mapa = m;
+        m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+        // Atribucion siempre visible, abajo a la izquierda (a la derecha la tapa el boton de WhatsApp)
+        m.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-left");
+        m.on("error", () => {});
+
+        // Marcador: circulo con la foto del taller
+        const marcador = document.createElement("button");
+        marcador.type = "button";
+        marcador.className = "sg-marcador";
+        marcador.setAttribute("aria-label", "Santiago Garage: ver dirección y horario");
+        marcador.innerHTML = `<span class="sg-marcador-cuerpo"><span class="sg-marcador-foto"></span><span class="sg-marcador-punta"></span></span>`;
+
+        const popup = new maplibregl.Popup({ offset: [0, -78], closeButton: true, maxWidth: "280px", className: "sg-popup" })
+          .setHTML(tarjetaHTML());
+
+        new maplibregl.Marker({ element: marcador, anchor: "bottom" })
+          .setLngLat(UBICACION_TALLER)
+          .setPopup(popup)
+          .addTo(m);
+      } catch {
+        if (!cancelado) setError(true);
+      }
+    }
+
+    // Se carga recien cuando el mapa se acerca a la pantalla (no pesa en la carga inicial)
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((x) => x.isIntersecting)) {
+          obs.disconnect();
+          crear();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    obs.observe(el);
+
+    return () => {
+      cancelado = true;
+      obs.disconnect();
+      mapa?.remove();
+    };
+  }, []);
+
+  return (
+    <div className="relative w-full h-full" style={{ minHeight: 560, background: C.fondo }}>
+      <div ref={caja} style={{ position: "absolute", inset: 0 }} aria-label="Mapa: Santiago Garage, Ureta Cox 1038, San Miguel" />
+      {error && (
+        <a
+          href={GOOGLE_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-6"
+        >
+          <span className="font-display font-semibold text-[18px]">{DIRECCION}</span>
+          <span className="font-display font-semibold text-[13px] px-5 py-3 rounded-full" style={{ background: "#16181D", color: "#fff" }}>
+            Abrir en Maps
+          </span>
+        </a>
+      )}
+    </div>
+  );
+}

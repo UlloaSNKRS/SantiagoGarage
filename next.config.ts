@@ -13,9 +13,10 @@ const csp = [
   // Imágenes propias, Unsplash, data URIs, vistas previas (blob:) de las fotos de la agenda
   // y fotos de perfil de las reseñas de Google (lh3.googleusercontent.com)
   "img-src 'self' data: blob: https://images.unsplash.com https://plus.unsplash.com https://lh3.googleusercontent.com",
-  // Mapa embebido de Google
-  "frame-src https://www.google.com",
-  "connect-src 'self'" + (isDev ? " ws: wss:" : ""),
+  // Mapa del taller: estilo, teselas, iconos y letras de OpenFreeMap; MapLibre usa un worker blob:
+  "connect-src 'self' https://tiles.openfreemap.org" + (isDev ? " ws: wss:" : ""),
+  "worker-src 'self' blob:",
+  "child-src blob:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://wa.me",

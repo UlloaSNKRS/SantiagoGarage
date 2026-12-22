@@ -12,6 +12,7 @@
     "@supabase/supabase-js": "^2.116.0",
     "framer-motion": "^12.40.0",
     "jspdf": "^4.2.1",
+    "maplibre-gl": "^5.24.2",
     "next": "^16.3.5",
     "nodemailer": "^10.0.10",
     "react": "19.2.4",
