@@ -85,4 +85,11 @@ body {
 .sg-tarjeta-btn:hover { background: #D0021B; }
 .sg-tarjeta-btn:focus-visible { outline: 2px solid #D0021B; outline-offset: 3px; }
 .sg-popup .maplibregl-popup-close-button:focus-visible { outline: 2px solid #D0021B; }
+.sg-metro {
+  display: flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px; border-radius: 9999px;
+  background: #16181D; color: #fff; box-shadow: 0 4px 12px rgba(22,24,29,.25);
+  font-family: var(--font-archivo), sans-serif; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none;
+}
+.sg-metro-m { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 9999px; background: #D0021B; font-size: 11px; font-weight: 800; }
+.sg-metro-txt b { margin-left: 3px; padding: 1px 5px; border-radius: 4px; background: #F5B400; color: #16181D; font-size: 10px; }
 .maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib { font-size: 11px; white-space: normal; max-width: calc(100vw - 80px); border-radius: 0 8px 0 0; }

@@ -14,6 +14,9 @@ export const EMAIL_CONTACTO = "cotizaciones.santiago@santiagogarage.cl";
 /** Direccion del taller, para correos e invitaciones de calendario. */
 export const DIRECCION = "Ureta Cox 1038, San Miguel, Santiago";
 
+/** Metro mas cercano al taller (unos 200 m caminando por Ureta Cox hasta Gran Avenida). */
+export const METRO_CERCANO = "Metro Lo Vial (Línea 2), a 200 m";
+
 /** URL publica del sitio (los correos necesitan enlaces absolutos). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://santiagogarage.cl").replace(/\/$/, "");
 

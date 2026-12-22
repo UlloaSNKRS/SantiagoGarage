@@ -9,10 +9,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapaML, StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { DIRECCION, GOOGLE_MAPS_URL, HORARIO_VISIBLE } from "@/lib/site";
+import { DIRECCION, GOOGLE_MAPS_URL, HORARIO_VISIBLE, METRO_CERCANO } from "@/lib/site";
 
 /** Ureta Cox 1038, San Miguel [longitud, latitud], segun OpenStreetMap */
 export const UBICACION_TALLER: [number, number] = [-70.65128, -33.49792];
+/** Estacion Lo Vial, Linea 2 (Gran Avenida), segun OpenStreetMap */
+const UBICACION_METRO: [number, number] = [-70.65302, -33.49683];
 
 const ESTILO_URL = "https://tiles.openfreemap.org/styles/positron";
 
@@ -68,6 +70,7 @@ function tarjetaHTML() {
       <p class="sg-tarjeta-tit">Desabolladura y pintura</p>
       <p class="sg-tarjeta-dato"><span>Dirección</span>${e(DIRECCION)}</p>
       <p class="sg-tarjeta-dato"><span>Horario</span>${e(HORARIO_VISIBLE)}</p>
+      <p class="sg-tarjeta-dato"><span>Metro</span>${e(METRO_CERCANO)}</p>
       <a class="sg-tarjeta-btn" href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
     </div>`;
 }
@@ -95,7 +98,8 @@ export default function MapaTaller() {
         const m = new maplibregl.Map({
           container: el,
           style: estilo,
-          center: UBICACION_TALLER,
+          // Centrado entre el taller y el metro, para que se vean los dos
+          center: [(UBICACION_TALLER[0] + UBICACION_METRO[0]) / 2, (UBICACION_TALLER[1] + UBICACION_METRO[1]) / 2],
           zoom: 15.5,
           attributionControl: false,
           cooperativeGestures: true,
@@ -123,6 +127,16 @@ export default function MapaTaller() {
 
         const popup = new maplibregl.Popup({ offset: [0, -78], closeButton: true, maxWidth: "280px", className: "sg-popup" })
           .setHTML(tarjetaHTML());
+
+        // Metro Lo Vial
+        const metro = document.createElement("div");
+        metro.className = "sg-metro";
+        metro.setAttribute("role", "img");
+        metro.setAttribute("aria-label", "Metro Lo Vial, Línea 2");
+        metro.innerHTML = `<span class="sg-metro-m">M</span><span class="sg-metro-txt">Lo Vial <b>L2</b></span>`;
+        new maplibregl.Marker({ element: metro, anchor: "left", offset: [-13, 0] })
+          .setLngLat(UBICACION_METRO)
+          .addTo(m);
 
         new maplibregl.Marker({ element: marcador, anchor: "bottom" })
           .setLngLat(UBICACION_TALLER)

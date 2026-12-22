@@ -2,7 +2,7 @@
 import Reveal from "@/components/anim/Reveal";
 import FormularioContacto from "@/components/FormularioContacto";
 import MapaTaller from "@/components/MapaTaller";
-import { WA_URL, WA_COTIZAR, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, GOOGLE_MAPS_URL } from "@/lib/site";
+import { WA_URL, WA_COTIZAR, TELEFONO_VISIBLE, EMAIL_CONTACTO, HORARIO_VISIBLE, GOOGLE_MAPS_URL, METRO_CERCANO } from "@/lib/site";
 
 export default function Contacto() {
   return (
@@ -33,6 +33,7 @@ export default function Contacto() {
             <div className="flex flex-col gap-7">
               {[
                 { l: "Dirección", v: "Ureta Cox 1038, San Miguel, Santiago", href: GOOGLE_MAPS_URL },
+                { l: "Metro", v: METRO_CERCANO, href: null },
                 { l: "WhatsApp", v: TELEFONO_VISIBLE, href: WA_URL },
                 { l: "Correo electrónico", v: EMAIL_CONTACTO, href: `mailto:${EMAIL_CONTACTO}` },
                 { l: "Horario", v: HORARIO_VISIBLE, href: null },
