@@ -138,6 +138,10 @@ export default function MapaTaller() {
           .setLngLat(UBICACION_METRO)
           .addTo(m);
 
+        // MapLibre no mueve el mapa para que la tarjeta quepa: al abrirla se centra el taller,
+        // un poco mas abajo, para que la tarjeta quede entera arriba del marcador (en celular se cortaba)
+        popup.on("open", () => m.easeTo({ center: UBICACION_TALLER, offset: [0, 170], duration: 500 }));
+
         new maplibregl.Marker({ element: marcador, anchor: "bottom" })
           .setLngLat(UBICACION_TALLER)
           .setPopup(popup)
@@ -169,6 +173,22 @@ export default function MapaTaller() {
   return (
     <div className="relative w-full h-full" style={{ minHeight: 560, background: C.fondo }}>
       <div ref={caja} style={{ position: "absolute", inset: 0 }} aria-label="Mapa: Santiago Garage, Ureta Cox 1038, San Miguel" />
+      {/* Direccion arriba a la izquierda: abre Google Maps */}
+      {!error && (
+        <a
+          href={GOOGLE_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute top-3 left-3 z-10 flex items-center gap-2 max-w-[calc(100%-70px)] pl-3 pr-4 py-2.5 rounded-full font-display font-semibold text-[13px] leading-tight transition-colors hover:bg-[#D0021B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D0021B]"
+          style={{ background: "#16181D", color: "#fff", boxShadow: "0 6px 18px rgba(22,24,29,.25)" }}
+          aria-label={`${DIRECCION}: abrir en Google Maps`}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+          </svg>
+          <span>Ureta Cox 1038, San Miguel</span>
+        </a>
+      )}
       {error && (
         <a
           href={GOOGLE_MAPS_URL}
