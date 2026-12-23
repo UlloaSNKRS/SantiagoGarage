@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Big_Shoulders, Manrope } from "next/font/google";
 import "./globals.css";
 import { HORARIO } from "@/lib/site";
+import { compartir } from "@/lib/compartir";
 
 // Autoalojadas: next/font las descarga al compilar y las sirve desde el propio
 // sitio. Antes venian por @import de Google Fonts en el CSS, y desde Next 16.3
@@ -28,16 +29,12 @@ export const metadata: Metadata = {
     "gestión de siniestros", "Santiago Garage",
   ],
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "es_CL",
-    url: SITE_URL,
-    siteName: "Santiago Garage",
-    title: "Santiago Garage — Desabolladura y Pintura Automotriz",
-    description:
-      "Horno de pintura profesional, materiales de primer nivel y más de 20 años de experiencia en San Miguel, Santiago.",
-    images: [{ url: "/logo.png", width: 1536, height: 1024, alt: "Santiago Garage" }],
-  },
+  // Vista previa al compartir el enlace (titulo < 60 y descripcion < 150 caracteres)
+  ...compartir(
+    "/",
+    "Santiago Garage | Desabolladura y Pintura en San Miguel",
+    "Desabolladura y pintura automotriz en Ureta Cox 1038, San Miguel. Cotización sin costo y trabajo con todas las aseguradoras.",
+  ),
   robots: {
     index: true,
     follow: true,
@@ -68,7 +65,7 @@ const jsonLd = {
     addressRegion: "Región Metropolitana",
     addressCountry: "CL",
   },
-  geo: { "@type": "GeoCoordinates", latitude: -33.4987, longitude: -70.6607 },
+  geo: { "@type": "GeoCoordinates", latitude: -33.49792, longitude: -70.65128 },
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: HORARIO.semana.abre, closes: HORARIO.semana.cierra },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: HORARIO.sabado.abre, closes: HORARIO.sabado.cierra },

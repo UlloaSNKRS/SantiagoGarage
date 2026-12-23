@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartir } from "@/lib/compartir";
 import Reveal from "@/components/anim/Reveal";
 import AgendarHora from "@/components/AgendarHora";
 import { TEXTO_AGENDA } from "@/lib/agenda";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Agenda tu evaluación en Santiago Garage, San Miguel: reparación particular, siniestro con aseguradora o evaluación y presupuesto. Recibirás la confirmación en tu correo electrónico.",
   alternates: { canonical: "/agendar" },
+  ...compartir("/agendar", "Agenda tu evaluación | Santiago Garage", "Elija día y hora para evaluar su auto en Ureta Cox 1038, San Miguel. Confirmación por correo."),
 };
 
 export default function Agendar() {
