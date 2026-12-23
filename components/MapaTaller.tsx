@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapaML, StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { DIRECCION, GOOGLE_MAPS_URL, HORARIO_VISIBLE, METRO_CERCANO } from "@/lib/site";
+import { DIRECCION, GOOGLE_MAPS_URL, HORARIO_VISIBLE } from "@/lib/site";
 
 /** Ureta Cox 1038, San Miguel [longitud, latitud], segun OpenStreetMap */
 export const UBICACION_TALLER: [number, number] = [-70.65128, -33.49792];
@@ -70,7 +70,6 @@ function tarjetaHTML() {
       <p class="sg-tarjeta-tit">Desabolladura y pintura</p>
       <p class="sg-tarjeta-dato"><span>Dirección</span>${e(DIRECCION)}</p>
       <p class="sg-tarjeta-dato"><span>Horario</span>${e(HORARIO_VISIBLE)}</p>
-      <p class="sg-tarjeta-dato"><span>Metro</span>${e(METRO_CERCANO)}</p>
       <a class="sg-tarjeta-btn" href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
     </div>`;
 }
