@@ -108,7 +108,8 @@ export default function Footer() {
       <div className="px-4 sm:px-10 pt-6 pb-[100px] sm:pb-6" style={{ borderTop: "1px solid #F0EEE9" }}>
         <div className="max-w-[1200px] mx-auto flex flex-col items-center gap-5 text-center">
           <span className="text-[13px]" style={{ color: "#6B7280" }}>
-            © 2026 Santiago Garage SPA · Todos los derechos reservados
+            © 2026 Santiago Garage SPA · Todos los derechos reservados ·{" "}
+            <Link href="/privacidad" className="underline underline-offset-4 transition-colors hover:text-black">Política de privacidad</Link>
           </span>
           <NortiaCredit variante="oscura" />
         </div>

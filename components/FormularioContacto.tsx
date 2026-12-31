@@ -153,7 +153,8 @@ export default function FormularioContacto() {
             </button>
           </div>
           <p className="text-center text-[12px]" style={{ color: "#9CA3AF" }}>
-            Usamos tus datos solo para responder tu solicitud de cotización.
+            Usamos tus datos solo para responder tu solicitud de cotización.{" "}
+            <a href="/privacidad" target="_blank" className="underline underline-offset-2">Política de privacidad</a>
           </p>
         </form>
       </div>

@@ -831,8 +831,9 @@ export default function AgendarHora() {
             </button>
             <p className="text-[12px]" style={{ color: "#9CA3AF" }}>
               {conRecordatorio
-                ? "Usamos tus datos solo para agendar, confirmar y recordarte tu hora por correo y WhatsApp."
-                : "Usamos tus datos solo para agendar y confirmar tu hora."}
+                ? "Usamos tus datos solo para agendar, confirmar y recordarte tu hora por correo y WhatsApp. "
+                : "Usamos tus datos solo para agendar y confirmar tu hora. "}
+              <a href="/privacidad" target="_blank" className="underline underline-offset-2">Política de privacidad</a>
             </p>
           </form>
         )}
