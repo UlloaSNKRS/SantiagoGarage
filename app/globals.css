@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  /* Siempre claro, aunque el celular este en modo oscuro (ver viewport en app/layout.tsx) */
+  color-scheme: only light;
   --red: #D0021B;
   --blue: #1B3B8C;
   --bg: #FAFAF8;
@@ -10,6 +12,7 @@
 }
 
 html {
+  background: var(--bg);
   scroll-behavior: smooth;
   overflow-x: hidden;
   max-width: 100%;

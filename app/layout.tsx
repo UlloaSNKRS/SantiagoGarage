@@ -46,6 +46,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  // El sitio es siempre claro, aunque el celular este en modo oscuro: "only light"
+  // le dice a Chrome, Safari y Samsung Internet que no lo oscurezcan por su cuenta
+  colorScheme: "only light",
+  themeColor: "#FAFAF8",
 };
 
 // Datos estructurados para Google (negocio local) — muestra dirección, horario y logo en los resultados
